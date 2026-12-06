@@ -1,0 +1,242 @@
+{
+  "helplines": [
+    {
+      "id": "ncrp_1930",
+      "name": "National Cyber Crime Helpline",
+      "number": "1930",
+      "url": "https://cybercrime.gov.in",
+      "description": {
+        "en": "24x7 toll-free helpline (I4C / Ministry of Home Affairs) to freeze stolen money during the golden hour.",
+        "hi": "धोखाधड़ी के शुरुआती घंटों (गोल्डन आवर) में चोरी हुए पैसे को फ्रीज करने के लिए 24x7 टोल-फ्री हेल्पलाइन।"
+      }
+    },
+    {
+      "id": "cybercrime_portal",
+      "name": "National Cyber Crime Reporting Portal",
+      "url": "https://cybercrime.gov.in",
+      "description": {
+        "en": "Official Government of India portal to file financial fraud, APK, and digital arrest complaints online.",
+        "hi": "वित्तीय धोखाधड़ी, APK और डिजिटल अरेस्ट की ऑनलाइन शिकायत दर्ज करने का भारत सरकार का आधिकारिक पोर्टल।"
+      }
+    },
+    {
+      "id": "rbi_sachet",
+      "name": "RBI Sachet Portal",
+      "url": "https://sachet.rbi.org.in",
+      "description": {
+        "en": "Verify registered NBFCs/loan apps and report unauthorized financial entities or fake loan harassment.",
+        "hi": "पंजीकृत NBFC/लोन ऐप की जांच करें और अनधिकृत वित्तीय संस्थाओं या फर्जी लोन ऐप की शिकायत करें।"
+      }
+    },
+    {
+      "id": "chakshu",
+      "name": "DoT Sanchar Saathi — Chakshu",
+      "url": "https://sancharsaathi.gov.in",
+      "description": {
+        "en": "Report suspected fraud calls, SMS, and WhatsApp messages used in KYC, electricity, or digital arrest scams.",
+        "hi": "KYC, बिजली बिल या डिजिटल अरेस्ट ठगी में उपयोग किए गए संदिग्ध कॉल, SMS और WhatsApp की रिपोर्ट करें।"
+      }
+    }
+  ],
+  "incidents": [
+    {
+      "id": "clicked_link",
+      "label": {
+        "en": "Clicked a suspicious link",
+        "hi": "संदिग्ध लिंक पर क्लिक किया"
+      },
+      "severity": "medium"
+    },
+    {
+      "id": "entered_password",
+      "label": {
+        "en": "Entered a password or PIN on a page",
+        "hi": "किसी पेज पर पासवर्ड या PIN डाला"
+      },
+      "severity": "high"
+    },
+    {
+      "id": "shared_otp_card",
+      "label": {
+        "en": "Shared OTP, CVV, or card details",
+        "hi": "OTP, CVV या कार्ड विवरण साझा किया"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "paid_upi_bank",
+      "label": {
+        "en": "Paid money via UPI or bank transfer",
+        "hi": "UPI या बैंक ट्रांसफर से पैसे भेजे"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "installed_apk",
+      "label": {
+        "en": "Installed an unknown app or .apk file",
+        "hi": "कोई अनजान ऐप या .apk फाइल इंस्टॉल की"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "gave_remote_access",
+      "label": {
+        "en": "Gave screen-share / remote access (AnyDesk, TeamViewer)",
+        "hi": "स्क्रीन-शेयर या रिमोट एक्सेस (AnyDesk, TeamViewer) दिया"
+      },
+      "severity": "critical"
+    }
+  ],
+  "steps": [
+    {
+      "id": "disconnect_remote_access",
+      "priority": 1,
+      "applies_to": ["gave_remote_access", "installed_apk"],
+      "time_window": {
+        "en": "Immediately (right now)",
+        "hi": "तुरंत (अभी इसी समय)"
+      },
+      "title": {
+        "en": "Turn off Wi-Fi and mobile data, then uninstall remote/unknown apps",
+        "hi": "Wi-Fi और मोबाइल डेटा तुरंत बंद करें, फिर रिमोट/अनजान ऐप अनइंस्टॉल करें"
+      },
+      "why": {
+        "en": "Cuts off the scammer's live control over your phone, SMS OTPs, and banking apps.",
+        "hi": "इससे ठग का आपके फोन, SMS OTP और बैंकिंग ऐप पर लाइव नियंत्रण तुरंत कट जाता है।"
+      }
+    },
+    {
+      "id": "call_1930_freeze",
+      "priority": 2,
+      "applies_to": ["paid_upi_bank", "shared_otp_card", "gave_remote_access", "installed_apk"],
+      "time_window": {
+        "en": "Within 15–60 minutes (Golden Hour)",
+        "hi": "15–60 मिनट के भीतर (गोल्डन आवर)"
+      },
+      "title": {
+        "en": "Call 1930 immediately to put a lien/freeze on the stolen money",
+        "hi": "चोरी हुई रकम को फ्रीज करवाने के लिए तुरंत 1930 पर कॉल करें"
+      },
+      "why": {
+        "en": "National Cyber Crime Helpline 1930 alerts banks in real time to hold funds before scammers withdraw them.",
+        "hi": "राष्ट्रीय साइबर हेल्पलाइन 1930 ठगों के पैसे निकालने से पहले ही बैंकों को रकम रोकने के लिए अलर्ट भेजती है।"
+      },
+      "official_link": "https://cybercrime.gov.in"
+    },
+    {
+      "id": "freeze_bank_upi_card",
+      "priority": 3,
+      "applies_to": ["paid_upi_bank", "shared_otp_card", "entered_password", "gave_remote_access", "installed_apk"],
+      "time_window": {
+        "en": "Within 30 minutes",
+        "hi": "30 मिनट के भीतर"
+      },
+      "title": {
+        "en": "Call your bank's official helpline to block your card, UPI, and netbanking",
+        "hi": "अपना कार्ड, UPI और नेटबैंकिंग ब्लॉक करवाने के लिए बैंक के आधिकारिक हेल्पलाइन पर कॉल करें"
+      },
+      "why": {
+        "en": "Prevents repeat debits or unauthorized netbanking logins using captured credentials or OTP forwarding.",
+        "hi": "चोरी हुए पासवर्ड या OTP के जरिए दोबारा पैसे कटने से रोकता है।"
+      }
+    },
+    {
+      "id": "revoke_upi_dispute",
+      "priority": 4,
+      "applies_to": ["paid_upi_bank"],
+      "time_window": {
+        "en": "Within 1 hour",
+        "hi": "1 घंटे के भीतर"
+      },
+      "title": {
+        "en": "Note the 12-digit UTR / UPI Transaction ID and raise a dispute in your UPI app",
+        "hi": "12-अंकीय UTR / UPI ट्रांजैक्शन ID नोट करें और अपने UPI ऐप में शिकायत दर्ज करें"
+      },
+      "why": {
+        "en": "The UTR number is mandatory for 1930, bank chargebacks, and cybercrime.gov.in tracking.",
+        "hi": "1930, बैंक जांच और cybercrime.gov.in पर शिकायत के लिए UTR नंबर अनिवार्य होता है।"
+      }
+    },
+    {
+      "id": "change_passwords_2fa",
+      "priority": 5,
+      "applies_to": ["entered_password", "shared_otp_card", "installed_apk", "gave_remote_access"],
+      "time_window": {
+        "en": "Within 2 hours (from a clean device)",
+        "hi": "2 घंटे के भीतर (किसी सुरक्षित डिवाइस से)"
+      },
+      "title": {
+        "en": "Change banking, email, and UPI passwords from another clean device and enable 2FA",
+        "hi": "किसी दूसरे सुरक्षित डिवाइस से बैंकिंग, ईमेल और UPI पासवर्ड बदलें और 2FA चालू करें"
+      },
+      "why": {
+        "en": "If malware or phishing captured your password, changing it on a compromised phone lets attackers see the new one.",
+        "hi": "यदि फोन में मालवेयर है, तो उसी फोन से पासवर्ड बदलने पर नया पासवर्ड भी लीक हो सकता है।"
+      }
+    },
+    {
+      "id": "check_sms_forwarding_devices",
+      "priority": 6,
+      "applies_to": ["installed_apk", "gave_remote_access", "clicked_link"],
+      "time_window": {
+        "en": "Same day",
+        "hi": "उसी दिन"
+      },
+      "title": {
+        "en": "Check SMS permissions, call forwarding (*#21#), and unknown logged-in sessions",
+        "hi": "SMS अनुमतियां, कॉल फॉरवर्डिंग (*#21#) और ईमेल/बैंक के अनजान लॉग-इन सेशन जांचें"
+      },
+      "why": {
+        "en": "Malicious APKs often hide behind fake Google Play / System Update icons and forward OTPs silently.",
+        "hi": "नकली APK अक्सर सिस्टम अपडेट के नाम पर छुपे रहते हैं और चुपचाप OTP फॉरवर्ड करते रहते हैं।"
+      }
+    },
+    {
+      "id": "file_ncrp_complaint",
+      "priority": 7,
+      "applies_to": ["paid_upi_bank", "shared_otp_card", "entered_password", "installed_apk", "gave_remote_access", "clicked_link"],
+      "time_window": {
+        "en": "Within 24 hours",
+        "hi": "24 घंटे के भीतर"
+      },
+      "title": {
+        "en": "Submit a formal written complaint with screenshots and UTR at cybercrime.gov.in",
+        "hi": "स्क्रीनशॉट और UTR नंबर के साथ cybercrime.gov.in पर औपचारिक शिकायत दर्ज करें"
+      },
+      "why": {
+        "en": "Creates an official acknowledgement number needed for bank liability protection (RBI zero-liability rules) and police follow-up.",
+        "hi": "इससे आधिकारिक शिकायत नंबर मिलता है जो बैंक जांच और पुलिस कार्रवाई के लिए जरूरी होता है।"
+      },
+      "official_link": "https://cybercrime.gov.in"
+    },
+    {
+      "id": "report_loan_app_rbi_sachet",
+      "priority": 8,
+      "applies_to": ["installed_apk"],
+      "time_window": {
+        "en": "Within 24 hours",
+        "hi": "24 घंटे के भीतर"
+      },
+      "title": {
+        "en": "If it was an unauthorized loan app, also report it on RBI Sachet",
+        "hi": "यदि यह कोई अनधिकृत लोन ऐप था, तो RBI Sachet पर भी रिपोर्ट करें"
+      },
+      "why": {
+        "en": "Helps regulators track and take down illegal lending apps.",
+        "hi": "इससे नियामक संस्थाओं को अवैध लोन ऐप बंद करने में मदद मिलती है।"
+      },
+      "official_link": "https://sachet.rbi.org.in"
+    }
+  ],
+  "warnings": [
+    {
+      "en": "Never trust anyone messaging you on Instagram, Telegram, or WhatsApp claiming to be a 'cyber recovery agent' who can hack back your money for a fee — that is a second scam.",
+      "hi": "Instagram, Telegram या WhatsApp पर पैसे वापस दिलाने का दावा करने वाले किसी भी 'साइबर रिकवरी एजेंट' पर भरोसा न करें — यह दूसरी ठगी होती है।"
+    },
+    {
+      "en": "RBI rules protect customers who report unauthorized electronic banking fraud promptly; keep your 1930 / cybercrime.gov.in acknowledgement number safe.",
+      "hi": "समय पर रिपोर्ट करने पर RBI के नियम ग्राहकों को अनधिकृत डिजिटल धोखाधड़ी से सुरक्षा देते हैं; अपना शिकायत नंबर संभालकर रखें।"
+    }
+  ]
+}

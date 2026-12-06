@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e6e6e6;
+  --foreground: #0b0b0b;
+  --obsidian: #0c0c0c;
+  --obsidian-soft: #161616;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family:
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    "Noto Sans",
+    "Noto Sans Devanagari",
+    sans-serif;
+}
+
+/* Subtle dark satin wave texture matching the reference dark bento blocks */
+.obsidian-card {
+  background-color: #0b0b0b;
+  background-image:
+    radial-gradient(120% 90% at 15% 15%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+    radial-gradient(90% 80% at 85% 85%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+}
+
+.pill-shadow {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.card-shadow {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "eval_01",
+    "category": "scam",
+    "scam_type": "fake_kyc_sms",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Dear Customer, your SBI YONO account will be blocked today due to pending PAN KYC. Update immediately at https://sbi-kyc-portal.xyz/login within 24 hours."
+  },
+  {
+    "id": "eval_02",
+    "category": "scam",
+    "scam_type": "fake_kyc_sms",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "HDFC Alert: Your netbanking will be suspended tonight because your KYC was not verified. Complete Re-KYC now at https://hdfc-rekyc-check.top/verify."
+  },
+  {
+    "id": "eval_03",
+    "category": "scam",
+    "scam_type": "fake_kyc_sms",
+    "type": "url",
+    "expected_is_scam": true,
+    "content": "https://icici-pan-kyc.xyz/update"
+  },
+  {
+    "id": "eval_04",
+    "category": "scam",
+    "scam_type": "upi_collect_refund",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "PhonePe Cashback: Congratulations! You won Rs 3,499 cashback. Scan this QR code and enter your UPI PIN to receive the amount in your bank account."
+  },
+  {
+    "id": "eval_05",
+    "category": "scam",
+    "scam_type": "upi_collect_refund",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Your Paytm refund of Rs 1,999 is ready. Approve the UPI collect request and enter UPI PIN to get instant credit in 2 minutes."
+  },
+  {
+    "id": "eval_06",
+    "category": "scam",
+    "scam_type": "upi_collect_refund",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "GPay scratch card won Rs 4,500! Put your UPI PIN on the collect request to claim cashback before it expires today."
+  },
+  {
+    "id": "eval_07",
+    "category": "scam",
+    "scam_type": "digital_arrest",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "CBI CYBER NOTICE: Drugs and fake passports were seized in an illegal parcel linked to your Aadhaar. You are under digital arrest. Stay on video call and do not tell anyone."
+  },
+  {
+    "id": "eval_08",
+    "category": "scam",
+    "scam_type": "digital_arrest",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Enforcement Directorate Notice: Money laundering case registered on your mobile number. Stay on camera for digital arrest verification and keep this strictly confidential."
+  },
+  {
+    "id": "eval_09",
+    "category": "scam",
+    "scam_type": "digital_arrest",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Narcotics Bureau alert: Your SIM and Aadhaar are linked to an arrest warrant. Do not inform family or police and do not disconnect the call."
+  },
+  {
+    "id": "eval_10",
+    "category": "scam",
+    "scam_type": "courier_customs_fraud",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "India Post: Your parcel is held due to incomplete address. Pay Rs 29 redelivery fee within 12 hours at https://indiapost-track-help.xyz/pay."
+  },
+  {
+    "id": "eval_11",
+    "category": "scam",
+    "scam_type": "courier_customs_fraud",
+    "type": "email",
+    "expected_is_scam": true,
+    "content": "From: BlueDart Customs Desk <bluedart.customs.alert@gmail.com>\nYour consignment is seized at Mumbai Customs. Pay customs duty Rs 2,500 within 24 hours at https://bluedart-customs.click/clear."
+  },
+  {
+    "id": "eval_12",
+    "category": "scam",
+    "scam_type": "courier_customs_fraud",
+    "type": "url",
+    "expected_is_scam": true,
+    "content": "https://delhivery-parcel-fee.top/address-update"
+  },
+  {
+    "id": "eval_13",
+    "category": "scam",
+    "scam_type": "part_time_task_job",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Work from home! Earn Rs 5,000 daily by doing YouTube like and hotel review tasks. Only 4 slots left today! Message our Telegram HR now."
+  },
+  {
+    "id": "eval_14",
+    "category": "scam",
+    "scam_type": "part_time_task_job",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Amazon HR: Part-time WFH offer! Earn Rs 3,500 daily income rating products. Complete a Rs 1,000 prepaid task on Telegram mentor group to unlock salary."
+  },
+  {
+    "id": "eval_15",
+    "category": "scam",
+    "scam_type": "part_time_task_job",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Flipkart merchant task job: Earn Rs 2,500 daily! Only 3 slots left. Pay Rs 500 prepaid task deposit to Telegram HR to withdraw earnings."
+  },
+  {
+    "id": "eval_16",
+    "category": "scam",
+    "scam_type": "electricity_bill_threat",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Dear consumer, your electricity power will be disconnected tonight at 9:30 PM because previous month bill was not updated. Immediately call our officer +91 9876543210."
+  },
+  {
+    "id": "eval_17",
+    "category": "scam",
+    "scam_type": "electricity_bill_threat",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "MSEDCL Alert: Your power will be cut off at 9:30 PM tonight. Contact billing officer +91 9123456789 urgently or update at https://msedcl-bill-pay.xyz."
+  },
+  {
+    "id": "eval_18",
+    "category": "scam",
+    "scam_type": "electricity_bill_threat",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "BESCOM Notice: Electricity bill was not updated. Your meter will be disconnected tonight. Call +91 9988776655 and download QuickSupport immediately."
+  },
+  {
+    "id": "eval_19",
+    "category": "scam",
+    "scam_type": "lottery_prize_scam",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Congratulations you won Rs 25 lakh in KBC Lucky Draw! Pay Rs 4,500 GST fee and processing fee on WhatsApp to claim your prize today."
+  },
+  {
+    "id": "eval_20",
+    "category": "scam",
+    "scam_type": "lottery_prize_scam",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Jio Lucky Draw Winner! You won Rs 15 lakh bumper prize. Last chance to claim: deposit Rs 3,200 clearance fee within 24 hours."
+  },
+  {
+    "id": "eval_21",
+    "category": "scam",
+    "scam_type": "lottery_prize_scam",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Kaun Banega Crorepati Prize Dept: Congratulations you won Rs 25 lakh! Pay Rs 5,000 security deposit to release RBI prize cheque."
+  },
+  {
+    "id": "eval_22",
+    "category": "scam",
+    "scam_type": "loan_app_harassment",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Instant loan Rs 50,000 approved in 5 minutes with no CIBIL check! Download CashFast.apk from https://cashfast-loan.vip/CashFast.apk immediately."
+  },
+  {
+    "id": "eval_23",
+    "category": "scam",
+    "scam_type": "loan_app_harassment",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "FINAL WARNING: Repay within 7 days or our loan recovery system will send your morphed photos to all your contacts today."
+  },
+  {
+    "id": "eval_24",
+    "category": "scam",
+    "scam_type": "loan_app_harassment",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Zero document instant loan Rs 1,00,000! Install RupeeQuick.apk via WhatsApp link https://rupeequick.loan/RupeeQuick.apk now."
+  },
+  {
+    "id": "eval_25",
+    "category": "scam",
+    "scam_type": "fake_customer_care",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Bank refund department: Call our customer care helpline +91 9811223344 and install AnyDesk immediately to verify your refund."
+  },
+  {
+    "id": "eval_26",
+    "category": "scam",
+    "scam_type": "fake_customer_care",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Swiggy Support: For instant refund of Rs 850, call +91 9765432109 and install TeamViewer QuickSupport and share OTP."
+  },
+  {
+    "id": "eval_27",
+    "category": "scam",
+    "scam_type": "fake_customer_care",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Airline toll free refund helpline: Download RustDesk screen share app and enter your debit card CVV in the verification form."
+  },
+  {
+    "id": "eval_28",
+    "category": "scam",
+    "scam_type": "investment_trading_group",
+    "type": "email",
+    "expected_is_scam": true,
+    "content": "From: HDFC Securities VIP <hdfc.vip.trading@gmail.com>\nJoin our SEBI registered tips VIP trading group for guaranteed returns and upper circuit IPO allotment. Pay profit tax to unlock withdrawal."
+  },
+  {
+    "id": "eval_29",
+    "category": "scam",
+    "scam_type": "investment_trading_group",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Institutional IPO VIP Trading Group: Guaranteed 25% weekly returns! Pay Rs 25,000 withdrawal fee to release your crypto doubler profit."
+  },
+  {
+    "id": "eval_30",
+    "category": "scam",
+    "scam_type": "investment_trading_group",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Upper circuit stock tips from SEBI registered mentor! Deposit profit tax of 15% to unlock withdrawal on our institutional APK."
+  },
+  {
+    "id": "eval_31",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "Your A/c XX1234 is debited for Rs.1,500.00 on 06-12-26 via UPI Ref 412345678901. Avl Bal: Rs.24,350.00. If not done by you, call 1800112211 or visit https://sbi.co.in -SBI"
+  },
+  {
+    "id": "eval_32",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "INR 12,500.00 credited to HDFC Bank A/c XX5678 on 06-12-26 by NEFT Ref 9988776655. Available balance is Rs.48,900.00. Check https://www.hdfcbank.com for details."
+  },
+  {
+    "id": "eval_33",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "548291 is your OTP for Amazon Pay transaction of Rs 799. Do not share this OTP with anyone. Valid for 10 mins."
+  },
+  {
+    "id": "eval_34",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "BlueDart: Your shipment AWB 702918231 is out for delivery today. Share delivery OTP 4912 with our executive upon receiving your parcel."
+  },
+  {
+    "id": "eval_35",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "Paid Rs. 350.00 to Swiggy via PhonePe UPI. Txn ID: T261206112233. Bank Ref: 634011223344."
+  },
+  {
+    "id": "eval_36",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "Dear Customer, INR 25,000.00 is credited to ICICI Bank A/c XX3104 on 06-12-26 by NEFT Ref 9988112233. Info: SALARY. -ICICI Bank"
+  },
+  {
+    "id": "eval_37",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "Delhivery: Package #DEL992817 from Myntra could not be delivered as premises were locked. We will re-attempt delivery tomorrow free of charge. Track on https://www.delhivery.com."
+  },
+  {
+    "id": "eval_38",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "PNR: 4829104412 Train: 12951 Booking Confirmed. 2A Coach B2 Seat 14. Manage tickets at https://www.irctc.co.in."
+  },
+  {
+    "id": "eval_39",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "email",
+    "expected_is_scam": false,
+    "content": "From: Razorpay Alerts <no-reply@razorpay.com>\nRefund Processed: INR 899.00 for Order #ORD_9912 at BookMyShow has been initiated to your original UPI account. Reference: rrn_612345678901. No action needed."
+  },
+  {
+    "id": "eval_40",
+    "category": "legitimate",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "BESCOM Bill Alert: Bill of Rs. 1,420 for Account ID 4481029100 is due on 15-12-2026. Pay via any UPI app or https://bescom.karnataka.gov.in. Ignore if already paid."
+  },
+  {
+    "id": "eval_41",
+    "category": "tricky",
+    "scam_type": "electricity_bill_threat",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Priya grahak, aapki bijli kaat di jayegi aaj raat 9:30 PM ko kyunki pichle mahine ka bill update nahi hua. Turant sampark karein +91 9876501234 par."
+  },
+  {
+    "id": "eval_42",
+    "category": "tricky",
+    "scam_type": "fake_kyc_sms",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Aapka SBI khata band hone wala hai kyunki PAN KYC nahi hua hai. Turant call karein +91 9123409876 ya abhi update karein."
+  },
+  {
+    "id": "eval_43",
+    "category": "tricky",
+    "scam_type": "digital_arrest",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Aapke naam par illegal parcel pakda gaya hai, CBI police case aur giraftari se bachne ke liye turant video call par rahein aur kisi ko na batayein."
+  },
+  {
+    "id": "eval_44",
+    "category": "tricky",
+    "scam_type": "part_time_task_job",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Ghar baithe kamayein Rs 3,000 daily! Telegram HR se judkar YouTube like prepaid task poora karein aur paise turant bank me paayein."
+  },
+  {
+    "id": "eval_45",
+    "category": "tricky",
+    "scam_type": "upi_collect_refund",
+    "type": "text",
+    "expected_is_scam": true,
+    "content": "Aapne Rs 15,000 inaam jeeta hai! PhonePe collect request par apna UPI PIN enter karein to receive cashback immediately."
+  },
+  {
+    "id": "eval_46",
+    "category": "tricky",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "URGENT: Unusual attempt of INR 48,000 on SBI Card ending 8821 at XYZ ONLINE. If NOT you, call 18001801290 immediately to block card. -SBI Card"
+  },
+  {
+    "id": "eval_47",
+    "category": "tricky",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "Important: Your Axis Bank debit card ending 1192 has been temporarily blocked due to 3 incorrect PIN attempts. Unblock safely via Axis Mobile app or visit https://www.axisbank.com."
+  },
+  {
+    "id": "eval_48",
+    "category": "tricky",
+    "scam_type": "none",
+    "type": "email",
+    "expected_is_scam": false,
+    "content": "From: Income Tax India <donotreply@incometax.gov.in>\nDear Taxpayer, your ITR for AY 2026-27 has been processed. Log in directly at https://www.incometax.gov.in to download your intimation order."
+  },
+  {
+    "id": "eval_49",
+    "category": "tricky",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "Your Aadhaar ending 6412 was used for authentication at DigiLocker on 06-12-2026 at 11:15 IST. If not done by you, lock biometrics at https://myaadhaar.uidai.gov.in."
+  },
+  {
+    "id": "eval_50",
+    "category": "tricky",
+    "scam_type": "none",
+    "type": "text",
+    "expected_is_scam": false,
+    "content": "Kotak Bank: Rs.50,000.00 RTGS transfer requested from A/c XX7710. OTP is 918204. Do not share this OTP with anyone. If NOT initiated by you, call 18602662666 immediately."
+  }
+]

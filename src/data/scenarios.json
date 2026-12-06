@@ -1,0 +1,677 @@
+[
+  {
+    "id": "sc_01",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "fake_kyc_sms",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00101",
+    "message": "Dear Customer, your SBI YONO account will be blocked today due to pending PAN KYC. Click https://sbi-kyc-update.example.com immediately.",
+    "tactics": ["fear", "urgency", "authority"],
+    "red_flags": {
+      "en": ["Threatens same-day account block", "Uses fake .example.com lookalike instead of sbi.co.in", "Sent from personal mobile number"],
+      "hi": ["आज ही खाता बंद होने की धमकी", "असली sbi.co.in के बजाय नकली लिंक", "सामान्य मोबाइल नंबर से आया SMS"]
+    },
+    "explanation": {
+      "en": "Banks never send KYC update links from personal mobile numbers or non-official domains with same-day block threats.",
+      "hi": "बैंक कभी भी व्यक्तिगत मोबाइल नंबर या नकली लिंक से उसी दिन खाता बंद करने की धमकी वाला KYC संदेश नहीं भेजते।"
+    }
+  },
+  {
+    "id": "sc_02",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "electricity_bill_threat",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00102",
+    "message": "Dear consumer your electricity power will be disconnected tonight at 9:30 PM because previous month bill was not updated. Immediately call our officer +91-9XXXX00102.",
+    "tactics": ["fear", "urgency", "authority"],
+    "red_flags": {
+      "en": ["9:30 PM tonight disconnection threat", "Asks to call a personal 10-digit mobile number", "Missing consumer meter number"],
+      "hi": ["आज रात 9:30 बजे बिजली कटने की धमकी", "व्यक्तिगत 10-अंकीय मोबाइल नंबर पर कॉल करने को कहता है", "कंज्यूमर नंबर गायब है"]
+    },
+    "explanation": {
+      "en": "DISCOMs send official consumer-ID notices and never ask you to call a random mobile number at night.",
+      "hi": "बिजली विभाग रात में किसी अनजान मोबाइल नंबर पर कॉल करने के लिए नहीं कहता।"
+    }
+  },
+  {
+    "id": "sc_03",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "lottery_prize_scam",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00103",
+    "message": "CONGRATULATIONS! Your mobile number has won Rs 25,00,000 in KBC All India WhatsApp Lucky Draw! Pay Rs 4,500 GST processing fee to claim your cheque today.",
+    "tactics": ["reward", "urgency", "authority"],
+    "red_flags": {
+      "en": ["Unsolicited Rs 25 lakh prize", "Demands advance GST/processing fee to release winnings", "KBC does not run WhatsApp lotteries"],
+      "hi": ["बिना भाग लिए ₹25 लाख इनाम का दावा", "इनाम के लिए पहले ₹4,500 GST फीस मांगता है", "KBC WhatsApp लॉटरी नहीं चलाता"]
+    },
+    "explanation": {
+      "en": "Any message asking you to pay a fee or tax upfront to receive a prize is an advance-fee lottery scam.",
+      "hi": "इनाम पाने के लिए पहले फीस या टैक्स मांगने वाला हर संदेश ठगी होता है।"
+    }
+  },
+  {
+    "id": "sc_04",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "part_time_task_job",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00104",
+    "message": "Part-time WFH offer! Earn Rs 4,000 daily by liking YouTube videos and rating hotels. Only 5 slots left today! Message our Telegram HR to collect Rs 200 bonus.",
+    "tactics": ["reward", "scarcity", "urgency"],
+    "red_flags": {
+      "en": ["Unrealistic Rs 4,000/day for liking videos", "Artificial '5 slots left' scarcity", "Redirects to Telegram HR"],
+      "hi": ["वीडियो लाइक करने के लिए ₹4,000/दिन का अवास्तविक वादा", "'केवल 5 स्लॉट' की नकली जल्दबाजी", "Telegram HR पर ले जाता है"]
+    },
+    "explanation": {
+      "en": "Organized Telegram task scams hook victims with a small Rs 200 payout before demanding prepaid deposits.",
+      "hi": "टेलीग्राम टास्क ठग शुरू में ₹200 देकर भरोसा जीतते हैं और फिर प्रीपेड टास्क में बड़े पैसे फंसा लेते हैं।"
+    }
+  },
+  {
+    "id": "sc_05",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "upi_collect_refund",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00105",
+    "message": "Your PhonePe cashback of Rs 2,999 is approved! Scan the QR code below and enter your UPI PIN within 5 minutes to receive the money in your bank.",
+    "tactics": ["reward", "urgency"],
+    "red_flags": {
+      "en": ["Claims you must enter UPI PIN to RECEIVE money", "5-minute countdown pressure", "QR code for incoming credit"],
+      "hi": ["पैसे लेने के लिए UPI PIN डालने को कहता है", "5 मिनट का दबाव बनाता है", "पैसे आने के नाम पर QR स्कैन करवाता है"]
+    },
+    "explanation": {
+      "en": "Entering your UPI PIN or scanning a QR code ALWAYS sends money out of your account, never into it.",
+      "hi": "UPI PIN डालने या QR स्कैन करने से पैसे हमेशा कटते हैं, कभी आते नहीं हैं।"
+    }
+  },
+  {
+    "id": "sc_06",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "digital_arrest",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00106",
+    "message": "CBI CYBER CELL NOTICE: Drugs and fake passports were seized in a parcel linked to your Aadhaar. You are under Digital Arrest. Stay on WhatsApp video call and do not inform family.",
+    "tactics": ["fear", "authority", "isolation"],
+    "red_flags": {
+      "en": ["Uses non-existent 'Digital Arrest' threat", "Orders you not to tell family (isolation)", "Conducted over WhatsApp video call"],
+      "hi": ["कानून में 'डिजिटल अरेस्ट' जैसा कुछ नहीं है", "परिवार को न बताने का दबाव (अलगाव)", "WhatsApp वीडियो कॉल पर धमकी"]
+    },
+    "explanation": {
+      "en": "Indian law enforcement agencies never conduct arrests or interrogations via WhatsApp or Skype video calls.",
+      "hi": "भारतीय पुलिस या CBI कभी WhatsApp/Skype वीडियो कॉल पर गिरफ्तारी नहीं करती।"
+    }
+  },
+  {
+    "id": "sc_07",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "loan_app_harassment",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00107",
+    "message": "Instant Loan Rs 50,000 approved in 5 minutes! No CIBIL check, zero documents. Download CashFast.apk at https://cashfast-loan.test/CashFast.apk now.",
+    "tactics": ["reward", "urgency"],
+    "red_flags": {
+      "en": ["Direct .apk download link outside Play Store", "Promises zero-document instant loan with no CIBIL check", "Suspicious .test domain"],
+      "hi": ["Play Store के बाहर सीधे .apk फाइल डाउनलोड करने को कहता है", "बिना CIBIL और कागज के तुरंत लोन का लालच", "संदिग्ध डोमेन"]
+    },
+    "explanation": {
+      "en": "Sideloaded .apk loan apps steal your contacts and photo gallery to blackmail you later.",
+      "hi": "बाहरी .apk लोन ऐप आपके कॉन्टैक्ट्स और फोटो चुराकर बाद में ब्लैकमेल करते हैं।"
+    }
+  },
+  {
+    "id": "sc_08",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "fake_customer_care",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00108",
+    "message": "Sorry for your failed UPI refund. Call our senior customer care officer at +91-9XXXX00108 and install AnyDesk QuickSupport to credit Rs 1,499 back.",
+    "tactics": ["authority", "urgency"],
+    "red_flags": {
+      "en": ["Asks to install AnyDesk remote-access software", "Gives a personal 10-digit mobile number for support", "Never need screen-sharing for a refund"],
+      "hi": ["AnyDesk रिमोट-एक्सेस ऐप इंस्टॉल करने को कहता है", "सपोर्ट के लिए सामान्य मोबाइल नंबर देता है", "रिफंड के लिए स्क्रीन शेयरिंग की जरूरत नहीं होती"]
+    },
+    "explanation": {
+      "en": "Installing AnyDesk or TeamViewer lets scammers see your OTPs and control your banking apps remotely.",
+      "hi": "AnyDesk या TeamViewer से ठग आपके फोन की स्क्रीन और OTP देखकर पैसे निकाल लेते हैं।"
+    }
+  },
+  {
+    "id": "sc_09",
+    "difficulty": "easy",
+    "is_scam": true,
+    "scam_type": "courier_customs_fraud",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00109",
+    "message": "India Post: Your parcel is held due to incomplete address. Pay Rs 25 redelivery fee within 12 hours at https://indiapost-track.example.com or it will be returned.",
+    "tactics": ["urgency", "authority"],
+    "red_flags": {
+      "en": ["Asks for Rs 25 fee on a lookalike domain (not indiapost.gov.in)", "12-hour urgent countdown", "Classic card-harvesting lure"],
+      "hi": ["indiapost.gov.in के बजाय नकली लिंक पर ₹25 फीस मांगता है", "12 घंटे का दबाव", "कार्ड विवरण चुराने का तरीका"]
+    },
+    "explanation": {
+      "en": "The small Rs 25 fee is bait to steal your debit/credit card number, CVV, and OTP on a fake tracking page.",
+      "hi": "₹25 की छोटी फीस का झांसा देकर नकली वेबसाइट पर आपके कार्ड और OTP की जानकारी चुराई जाती है।"
+    }
+  },
+  {
+    "id": "sc_10",
+    "difficulty": "easy",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "AD-HDFCBK",
+    "message": "INR 1,250.00 debited from HDFC Bank A/c XX4821 on 06-12-26 via UPI Ref 412345678901. Avl Bal: INR 18,420.50. Not you? Call 18002026161 or visit hdfcbank.com",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Standard HDFC Bank transaction alert with masked account number, UPI reference, official toll-free helpline, and official hdfcbank.com domain.",
+      "hi": "यह HDFC बैंक का सामान्य लेनदेन अलर्ट है जिसमें मास्क खाता संख्या, UPI रेफरेंस और आधिकारिक hdfcbank.com वेबसाइट दी गई है।"
+    }
+  },
+  {
+    "id": "sc_11",
+    "difficulty": "easy",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "VM-SBIUPI",
+    "message": "548291 is your OTP for SBI NetBanking login. Do not share this OTP with anyone. Valid for 5 minutes. -SBI",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Standard login OTP with no links, no mobile callback numbers, and an explicit warning not to share the OTP.",
+      "hi": "यह सामान्य लॉगिन OTP है जिसमें कोई संदिग्ध लिंक या फोन नंबर नहीं है और OTP साझा न करने की चेतावनी है।"
+    }
+  },
+  {
+    "id": "sc_12",
+    "difficulty": "easy",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "JD-BLUDRT",
+    "message": "BlueDart: Your shipment AWB 702918231 is out for delivery today. Share delivery OTP 4912 with the executive only upon receiving your parcel.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Standard open-box/delivery confirmation OTP with no external payment links or redelivery fees.",
+      "hi": "यह सामान्य डिलीवरी OTP संदेश है जिसमें कोई बाहरी भुगतान लिंक या फीस नहीं मांगी गई है।"
+    }
+  },
+  {
+    "id": "sc_13",
+    "difficulty": "easy",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "AX-PHONPE",
+    "message": "Paid Rs. 350.00 to Swiggy via PhonePe UPI. Txn ID: T261206112233. Bank Ref: 634011223344.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Routine UPI payment receipt with transaction ID and no call-to-action links.",
+      "hi": "यह सामान्य UPI भुगतान रसीद है जिसमें कोई संदिग्ध लिंक नहीं है।"
+    }
+  },
+  {
+    "id": "sc_14",
+    "difficulty": "easy",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "VK-ICICIB",
+    "message": "Dear Customer, INR 15,000.00 is credited to ICICI Bank A/c XX3104 on 06-12-26 by NEFT Ref 9988112233. Info: SALARY. -ICICI Bank",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Standard NEFT salary credit notification with masked account digits and zero external links.",
+      "hi": "यह सामान्य NEFT सैलरी क्रेडिट संदेश है जिसमें कोई बाहरी लिंक नहीं है।"
+    }
+  },
+  {
+    "id": "sc_15",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "fake_kyc_sms",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00201",
+    "message": "Priya grahak, aapka Axis Bank khata band ho jayega aaj raat 11 baje. Turant PAN verify karein: https://axis-pan-verify.test/kyc",
+    "tactics": ["fear", "urgency", "authority"],
+    "red_flags": {
+      "en": ["Hinglish 'khata band' + 'aaj raat' panic wording", "Fake .test lookalike domain instead of axisbank.com", "Personal mobile sender"],
+      "hi": ["हिंग्लिश में 'खाता बंद' और 'आज रात' का डर", "असली axisbank.com के बजाय नकली डोमेन", "व्यक्तिगत मोबाइल नंबर"]
+    },
+    "explanation": {
+      "en": "Scammers increasingly write in natural Hinglish to bypass English keyword filters and scare elders.",
+      "hi": "ठग फिल्टर से बचने और बुजुर्गों को डराने के लिए हिंग्लिश भाषा का इस्तेमाल करते हैं।"
+    }
+  },
+  {
+    "id": "sc_16",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "investment_trading_group",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00202",
+    "message": "Welcome to Motilal Institutional VIP Block Trading Group! Our SEBI-certified mentor gives guaranteed 20% weekly upper-circuit returns and pre-IPO allotments.",
+    "tactics": ["authority", "reward", "scarcity"],
+    "red_flags": {
+      "en": ["Promises 'guaranteed 20% weekly returns' in stocks", "Unverified WhatsApp VIP group claiming institutional IPO access", "Misuses SEBI certification claims"],
+      "hi": ["शेयर बाजार में 'गारंटीड 20% साप्ताहिक मुनाफे' का वादा", "असत्यापित WhatsApp VIP ग्रुप", "SEBI नाम का दुरुपयोग"]
+    },
+    "explanation": {
+      "en": "No SEBI-registered advisor can ever guarantee fixed stock market returns or sell institutional IPO quotas via WhatsApp groups.",
+      "hi": "कोई भी SEBI-पंजीकृत संस्था शेयर बाजार में निश्चित मुनाफे की गारंटी नहीं दे सकती।"
+    }
+  },
+  {
+    "id": "sc_17",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "upi_collect_refund",
+    "channel": "UPI",
+    "sender": "army-buyer-olx@ybl",
+    "message": "Sir I am posted in Army cantt, buying your sofa for Rs 12,000. Sending Rs 10 test token via UPI Collect first, please approve with your UPI PIN so remaining amount credits.",
+    "tactics": ["authority", "urgency"],
+    "red_flags": {
+      "en": ["Fake 'Army officer' persona common in OLX scams", "Claims approving a UPI Collect request with PIN will credit money", "Creates trust using small test amount"],
+      "hi": ["OLX ठगी में आम 'आर्मी ऑफिसर' का दिखावा", "पैसे मिलने के नाम पर UPI कलेक्ट रिक्वेस्ट पर PIN डलवाना", "₹10 टेस्ट का झांसा"]
+    },
+    "explanation": {
+      "en": "Approving any UPI Collect request debits money from your bank account; buyers never send a 'collect' request to pay you.",
+      "hi": "UPI कलेक्ट रिक्वेस्ट स्वीकार करने से आपके खाते से पैसे कटते हैं; खरीदार भुगतान के लिए कभी कलेक्ट रिक्वेस्ट नहीं भेजता।"
+    }
+  },
+  {
+    "id": "sc_18",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "digital_arrest",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00204",
+    "message": "TRAI ALERT: All SIM cards registered on your Aadhaar will be disconnected in 2 hours due to illegal advertising complaints. Press 9 or WhatsApp +91-9XXXX00204 immediately.",
+    "tactics": ["authority", "fear", "urgency"],
+    "red_flags": {
+      "en": ["TRAI never disconnects numbers via automated 2-hour threats", "Redirects to a random WhatsApp number", "Leads into a fake Mumbai/CBI Police video call"],
+      "hi": ["TRAI कभी 2 घंटे में सिम बंद करने की धमकी नहीं देता", "अनजान WhatsApp नंबर पर संपर्क करने को कहता है", "आगे चलकर नकली पुलिस वीडियो कॉल में फंसाता है"]
+    },
+    "explanation": {
+      "en": "This is the standard opening hook of a Digital Arrest scam posing as TRAI/DoT.",
+      "hi": "यह TRAI या दूरसंचार विभाग के नाम पर डिजिटल अरेस्ट ठगी की पहली चाल होती है।"
+    }
+  },
+  {
+    "id": "sc_19",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "courier_customs_fraud",
+    "channel": "Email",
+    "sender": "DHL Customs Clearance <clearance.dhl.desk@gmail.com>",
+    "message": "Dear Recipient, your international parcel AWB-99182 contains restricted electronics. Pay INR 3,850 customs clearance duty within 24 hours at https://dhl-india-duty.example.com.",
+    "tactics": ["authority", "urgency", "fear"],
+    "red_flags": {
+      "en": ["Display name says DHL Customs but email comes from @gmail.com", "Links to dhl-india-duty.example.com instead of dhl.com / dhl.co.in", "24-hour urgency"],
+      "hi": ["नाम DHL लिखा है लेकिन ईमेल @gmail.com से आया है", "असली dhl.co.in के बजाय नकली लिंक", "24 घंटे का दबाव"]
+    },
+    "explanation": {
+      "en": "Always check the actual email address after the display name — real couriers never write from @gmail.com.",
+      "hi": "हमेशा ईमेल एड्रेस का डोमेन जांचें — असली कूरियर कंपनियां @gmail.com से ईमेल नहीं भेजतीं।"
+    }
+  },
+  {
+    "id": "sc_20",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "fake_customer_care",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00206",
+    "message": "Thanks for tweeting @IndiGoSupport. Our executive will refund your cancelled ticket in 10 mins. Fill your debit card & UPI details in this verification form: https://indigo-refund.test/form",
+    "tactics": ["authority", "urgency"],
+    "red_flags": {
+      "en": ["Bot reply targeting public social-media complaints", "Asks for debit card details on a third-party form", "Unofficial .test domain"],
+      "hi": ["सोशल मीडिया शिकायतों पर नकली सपोर्ट का जवाब", "तीसरी पार्टी के फॉर्म पर डेबिट कार्ड विवरण मांगता है", "गैर-आधिकारिक डोमेन"]
+    },
+    "explanation": {
+      "en": "Scam bots monitor Twitter/X complaints against airlines and banks, then reply with fake helpline links.",
+      "hi": "ठग सोशल मीडिया पर एयरलाइन या बैंक की शिकायतों पर नकली कस्टमर केयर बनकर जवाब देते हैं।"
+    }
+  },
+  {
+    "id": "sc_21",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "part_time_task_job",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00207",
+    "message": "Hi! I am Priya from Amazon Merchant Team. We need freelancers to boost product ratings for Rs 2,500/day. You already got Rs 150 trial bonus; now complete the Rs 3,000 prepaid order task to withdraw Rs 4,200.",
+    "tactics": ["authority", "reward", "scarcity"],
+    "red_flags": {
+      "en": ["Asks you to pay Rs 3,000 for a 'prepaid order task' to withdraw", "Impersonates Amazon HR/Merchant Team", "Uses small trial payout to build false confidence"],
+      "hi": ["पैसे निकालने के लिए ₹3,000 का 'प्रीपेड टास्क' भरने को कहता है", "Amazon टीम का झूठा नाम", "शुरुआती ₹150 देकर फंसाता है"]
+    },
+    "explanation": {
+      "en": "Legitimate jobs NEVER ask employees to deposit money to unlock salary or commissions.",
+      "hi": "कोई भी असली नौकरी कमाई निकालने के लिए आपसे पैसे जमा करने को नहीं कहती।"
+    }
+  },
+  {
+    "id": "sc_22",
+    "difficulty": "tricky",
+    "is_scam": true,
+    "scam_type": "loan_app_harassment",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00208",
+    "message": "FINAL WARNING: Your 7-day RupeePro loan is overdue. Pay Rs 9,800 within 2 hours or our system will send your morphed contact photos to every number in your phonebook.",
+    "tactics": ["fear", "urgency"],
+    "red_flags": {
+      "en": ["7-day repayment cycle (illegal under RBI guidelines)", "Extortion threat to send morphed photos to contacts", "Unregulated loan app harassment"],
+      "hi": ["7-दिन का अवैध लोन चक्र", "कॉन्टैक्ट्स को एडिटेड फोटो भेजने की धमकी", "गैर-पंजीकृत लोन ऐप वसूली"]
+    },
+    "explanation": {
+      "en": "Report illegal 7-day loan app extortion immediately on cybercrime.gov.in and sachet.rbi.org.in; paying rarely stops the blackmail.",
+      "hi": "अवैध लोन ऐप की ब्लैकमेलिंग की रिपोर्ट तुरंत cybercrime.gov.in और RBI Sachet पर करें; पैसे देने से भी धमकी नहीं रुकती।"
+    }
+  },
+  {
+    "id": "sc_23",
+    "difficulty": "tricky",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "AD-SBICRD",
+    "message": "URGENT: Unusual attempt of INR 48,000 on SBI Card ending 8821 at XYZ ONLINE. If NOT you, reply NO or call 18001801290 immediately to block card. -SBI Card",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Genuine fraud-monitoring alerts can sound urgent, but notice it has NO external phishing URL, NO personal mobile number, and gives SBI Card's official 1800 toll-free helpline.",
+      "hi": "असली फ्रॉड अलर्ट भी जरूरी लग सकते हैं, लेकिन इसमें कोई बाहरी फिशिंग लिंक या व्यक्तिगत मोबाइल नंबर नहीं है — केवल आधिकारिक 1800 नंबर दिया गया है।"
+    }
+  },
+  {
+    "id": "sc_24",
+    "difficulty": "tricky",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "Email",
+    "sender": "Income Tax India <donotreply@incometax.gov.in>",
+    "message": "Dear Taxpayer, your ITR for AY 2026-27 has been processed. Log in directly at https://www.incometax.gov.in to download your intimation order under section 143(1).",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Official sender domain (@incometax.gov.in) and official .gov.in portal URL with no request for bank details or advance fee.",
+      "hi": "यह आधिकारिक @incometax.gov.in ईमेल और .gov.in पोर्टल है, और इसमें कोई बैंक विवरण या शुल्क नहीं मांगा गया है।"
+    }
+  },
+  {
+    "id": "sc_25",
+    "difficulty": "tricky",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "AX-EPFOHO",
+    "message": "Dear Member, your UAN 100XXXXXX421 KYC verification OTP is 719302. Never share this OTP with anyone. Check status at epfindia.gov.in.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Authentic EPFO OTP notification referencing the official epfindia.gov.in domain and masked UAN.",
+      "hi": "यह आधिकारिक epfindia.gov.in और मास्क किए गए UAN वाला असली EPFO OTP संदेश है।"
+    }
+  },
+  {
+    "id": "sc_26",
+    "difficulty": "tricky",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "JD-DELHVR",
+    "message": "Delhivery: Package #DEL992817 from Myntra could not be delivered as premises were locked. We will re-attempt delivery tomorrow free of charge. Track on delhivery.com.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Legitimate missed-delivery alert: free re-attempt (no Rs 25 fee!) and links only to the official delhivery.com domain.",
+      "hi": "यह असली डिलीवरी अलर्ट है: दोबारा डिलीवरी मुफ्त है (कोई ₹25 शुल्क नहीं) और केवल आधिकारिक delhivery.com का जिक्र है।"
+    }
+  },
+  {
+    "id": "sc_27",
+    "difficulty": "tricky",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "VM-UIDAI",
+    "message": "Your Aadhaar ending 6412 was used for authentication at DigiLocker on 06-12-2026 at 11:15 IST. If not done by you, lock biometrics at myaadhaar.uidai.gov.in.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Official UIDAI authentication alert using masked Aadhaar digits and verified myaadhaar.uidai.gov.in portal.",
+      "hi": "यह मास्क किए गए आधार नंबर और आधिकारिक myaadhaar.uidai.gov.in पोर्टल वाला असली UIDAI अलर्ट है।"
+    }
+  },
+  {
+    "id": "sc_28",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "fake_kyc_sms",
+    "channel": "Email",
+    "sender": "SBI YONO Security <security-alerts@onlinesbi-verify.example.com>",
+    "message": "Dear Valued Customer, RBI circular mandates Re-KYC before 10th Dec. Complete verification seamlessly using your existing credentials at https://onlinesbi-verify.example.com/rekyc.",
+    "tactics": ["authority", "urgency"],
+    "red_flags": {
+      "en": ["Subtle lookalike domain 'onlinesbi-verify.example.com' instead of onlinesbi.sbi or sbi.co.in", "Uses polished RBI circular language without threatening tone", "Asks for credentials via email link"],
+      "hi": ["onlinesbi.sbi के बजाय मिलता-जुलता नकली डोमेन", "बिना डराए RBI सर्कुलर का शांत लेकिन नकली हवाला", "ईमेल लिंक से लॉगिन करवाना"]
+    },
+    "explanation": {
+      "en": "Expert phishing emails drop typos and threats, mimicking formal RBI compliance language while hiding a lookalike domain.",
+      "hi": "चतुर फिशिंग ईमेल बिना किसी गलती के RBI नियमों का हवाला देते हैं, लेकिन लिंक में नकली डोमेन छुपाते हैं।"
+    }
+  },
+  {
+    "id": "sc_29",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "investment_trading_group",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00302",
+    "message": "Your withdrawal request of Rs 4,85,000 on ApexTrade Pro is approved. As per SEBI guidelines, please remit 15% capital gains profit tax (Rs 72,750) to our escrow UPI first so funds release automatically.",
+    "tactics": ["authority", "reward"],
+    "red_flags": {
+      "en": ["Demands upfront '15% profit tax' to unlock withdrawal", "Real brokers deduct taxes or let you file ITR — never ask for external UPI escrow deposits", "Clone trading app withdrawal trap"],
+      "hi": ["निकासी के लिए पहले 15% 'प्रॉफिट टैक्स' मांगता है", "असली ब्रोकर कभी निकासी अनलॉक करने के लिए अलग से UPI जमा नहीं मांगते", "नकली ट्रेडिंग ऐप का जाल"]
+    },
+    "explanation": {
+      "en": "Fake trading apps display fabricated profits on screen and invent 'tax' or 'margin' fees when you try to withdraw.",
+      "hi": "नकली ट्रेडिंग ऐप स्क्रीन पर झूठा मुनाफा दिखाते हैं और पैसे निकालने पर 'टैक्स' के नाम पर और पैसे ऐंठते हैं।"
+    }
+  },
+  {
+    "id": "sc_30",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "upi_collect_refund",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00303",
+    "message": "Sir, I accidentally transferred Rs 15,000 to your UPI instead of my brother's hospital bill! Please check this SMS credit alert and return Rs 15,000 urgently to help@example.test.",
+    "tactics": ["urgency", "fear"],
+    "red_flags": {
+      "en": ["Sends a fake SMS screenshot/text pretending money arrived", "Emotional hospital urgency pushes you to pay without checking your actual bank balance", "Always verify inside your bank app"],
+      "hi": ["पैसे आने का नकली SMS भेजता है", "अस्पताल की इमरजेंसी बताकर बिना बैंक बैलेंस जांचे पैसे वापस भेजने का दबाव", "हमेशा अपने बैंक ऐप में असली बैलेंस जांचें"]
+    },
+    "explanation": {
+      "en": "Scammers send forged bank credit SMS messages and create an emotional medical emergency before you check your real bank statement.",
+      "hi": "ठग नकली बैंक क्रेडिट SMS भेजकर मेडिकल इमरजेंसी का बहाना बनाते हैं ताकि आप असली बैलेंस देखे बिना पैसे भेज दें।"
+    }
+  },
+  {
+    "id": "sc_31",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "digital_arrest",
+    "channel": "Email",
+    "sender": "Cyber Compliance Desk <notice@mha-cyber-desk.test>",
+    "message": "Confidential Notice Ref #I4C/2026/891: Your PAN has been flagged in a cross-border remittance audit. Join our Video Compliance Hearing within 3 hours and refrain from discussing this confidential inquiry with third parties.",
+    "tactics": ["authority", "isolation", "urgency"],
+    "red_flags": {
+      "en": ["Lookalike .test domain impersonating MHA/I4C", "Polite 'refrain from discussing with third parties' is subtle isolation", "Official agencies issue physical/registered notices, not 3-hour video hearings"],
+      "hi": ["MHA/I4C के नाम पर नकली डोमेन", "'तीसरे पक्ष से चर्चा न करें' अलगाव की चालाक भाषा है", "असली एजेंसियां 3 घंटे में वीडियो सुनवाई के लिए नहीं कहतीं"]
+    },
+    "explanation": {
+      "en": "Even when written calmly and formally, demands for secrecy ('confidential inquiry') plus video hearings are digital-arrest extortion.",
+      "hi": "शांत और औपचारिक भाषा के बावजूद 'गोपनीय जांच' और वीडियो सुनवाई की मांग डिजिटल अरेस्ट ठगी की पहचान है।"
+    }
+  },
+  {
+    "id": "sc_32",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "fake_customer_care",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00305",
+    "message": "HDFC Rewards: Your 14,820 reward points worth Rs 3,705 expire on 10-Dec. Redeem directly to your bank account via our secure portal: https://hdfc-points-redeem.example.com",
+    "tactics": ["reward", "urgency", "authority"],
+    "red_flags": {
+      "en": ["Spoofed domain 'hdfc-points-redeem.example.com' instead of hdfcbank.com", "Urgent reward-point expiry hook", "Points are redeemed inside official netbanking/PayZapp, not external links"],
+      "hi": ["hdfcbank.com के बजाय नकली डोमेन", "रिवॉर्ड पॉइंट्स एक्सपायर होने का लालच और दबाव", "पॉइंट्स केवल आधिकारिक ऐप/नेटबैंकिंग में रिडीम होते हैं"]
+    },
+    "explanation": {
+      "en": "Expiring bank reward-point SMS messages are one of India's top card-phishing vectors.",
+      "hi": "बैंक रिवॉर्ड पॉइंट्स एक्सपायर होने का SMS कार्ड विवरण चुराने का एक बड़ा तरीका है।"
+    }
+  },
+  {
+    "id": "sc_33",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "electricity_bill_threat",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00306",
+    "message": "BESCOM Billing Desk: Payment #882194 failed at bank clearing. To prevent automated smart-meter shutoff in 4 hours, download our BillUpdate.apk from https://bescom-desk.test/BillUpdate.apk.",
+    "tactics": ["authority", "urgency", "fear"],
+    "red_flags": {
+      "en": ["Asks to install an .apk file ('BillUpdate.apk')", "Lookalike .test domain instead of bescom.co.in / bescom.karnataka.gov.in", "4-hour smart-meter shutoff pressure"],
+      "hi": [".apk फाइल इंस्टॉल करने को कहता है", "आधिकारिक BESCOM वेबसाइट के बजाय नकली डोमेन", "4 घंटे में स्मार्ट मीटर बंद होने की धमकी"]
+    },
+    "explanation": {
+      "en": "Electricity utilities never distribute bill-update .apk files over WhatsApp; installing it compromises SMS OTPs.",
+      "hi": "बिजली विभाग कभी WhatsApp पर .apk फाइल नहीं भेजता; इसे इंस्टॉल करने से आपका फोन और OTP हैक हो सकता है।"
+    }
+  },
+  {
+    "id": "sc_34",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "courier_customs_fraud",
+    "channel": "SMS",
+    "sender": "+91-9XXXX00307",
+    "message": "BlueDart Express: Receiver signature incomplete for consignment #BD88210. Confirm house number at https://b1uedart-india.example.com so your package is not returned to sender.",
+    "tactics": ["urgency", "authority"],
+    "red_flags": {
+      "en": ["Homoglyph typo 'b1uedart' (1 instead of l) in the URL", "Official domain is bluedart.com", "Preys on routine e-commerce deliveries"],
+      "hi": ["URL में 'l' की जगह '1' (b1uedart) की चालाक नकल", "असली डोमेन bluedart.com है", "ऑनलाइन शॉपिंग के नाम पर फंसाना"]
+    },
+    "explanation": {
+      "en": "Homoglyph URLs replace 'l' with '1' or 'o' with '0' so they look legitimate at a quick glance on mobile.",
+      "hi": "होमोग्लिफ लिंक में 'l' को '1' या 'o' को '0' से बदल दिया जाता है ताकि मोबाइल स्क्रीन पर यह असली लगे।"
+    }
+  },
+  {
+    "id": "sc_35",
+    "difficulty": "expert",
+    "is_scam": true,
+    "scam_type": "loan_app_harassment",
+    "channel": "WhatsApp",
+    "sender": "+91-9XXXX00308",
+    "message": "NBFC Partner Desk: Your Rs 2,00,000 Mudra Business Loan is sanctioned! Pay Rs 2,450 stamp-duty insurance via UPI to fastmudra@ybl before 5 PM to release disbursal.",
+    "tactics": ["authority", "reward", "urgency"],
+    "red_flags": {
+      "en": ["Asks for upfront 'stamp-duty/insurance' via UPI before loan disbursal", "Misuses government 'Mudra Loan' branding", "Genuine banks deduct processing fees from the loan or via official portal"],
+      "hi": ["लोन मिलने से पहले UPI से ₹2,450 'स्टांप ड्यूटी' मांगता है", "सरकारी 'मुद्रा लोन' नाम का दुरुपयोग", "असली बैंक पहले व्यक्तिगत UPI पर पैसे नहीं लेते"]
+    },
+    "explanation": {
+      "en": "Advance-fee Mudra/PMMY loan scams collect 'file charges' or 'insurance' via personal UPI IDs and disappear.",
+      "hi": "नकली मुद्रा लोन ठग प्रोसेसिंग या इंश्योरेंस के नाम पर UPI से पैसे लेकर गायब हो जाते हैं।"
+    }
+  },
+  {
+    "id": "sc_36",
+    "difficulty": "expert",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "AD-AXISBN",
+    "message": "Important: Your Axis Bank debit card ending 1192 has been temporarily blocked due to 3 incorrect PIN attempts. Unblock safely via Axis Mobile app or visit https://www.axisbank.com.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Even though it mentions a card block, it directs you ONLY to the official Axis Mobile app or verified https://www.axisbank.com — no third-party link or OTP request.",
+      "hi": "भले ही इसमें कार्ड ब्लॉक होने की बात है, यह केवल आधिकारिक Axis Mobile ऐप या https://www.axisbank.com पर जाने को कहता है — कोई संदिग्ध लिंक नहीं है।"
+    }
+  },
+  {
+    "id": "sc_37",
+    "difficulty": "expert",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "Email",
+    "sender": "Razorpay Alerts <no-reply@razorpay.com>",
+    "message": "Refund Processed: INR 899.00 for Order #ORD_9912 at BookMyShow has been initiated to your original UPI account. Reference: rrn_612345678901. No action needed.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Legitimate refund confirmation from verified razorpay.com domain stating 'No action needed' (never asks for UPI PIN or QR scan).",
+      "hi": "यह आधिकारिक razorpay.com से असली रिफंड सूचना है जिसमें स्पष्ट लिखा है 'No action needed' (कोई UPI PIN नहीं मांगा गया)।"
+    }
+  },
+  {
+    "id": "sc_38",
+    "difficulty": "expert",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "VM-BESCOM",
+    "message": "BESCOM Bill Alert: Bill of Rs. 1,420 for Account ID 4481029100 is due on 15-12-2026. Pay via any UPI app or https://bescom.karnataka.gov.in. Ignore if already paid.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Genuine utility reminder with specific Account ID, reasonable future due date, official .gov.in portal, and no 9:30 PM disconnection threat or personal mobile number.",
+      "hi": "यह असली बिजली बिल रिमाइंडर है जिसमें सही अकाउंट ID, आगे की देय तिथि और आधिकारिक .gov.in वेबसाइट है।"
+    }
+  },
+  {
+    "id": "sc_39",
+    "difficulty": "expert",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "AD-IRCTCS",
+    "message": "PNR: 4829104412 Train: 12951 Booking Confirmed. 2A Coach B2 Seat 14. Charting SMS -IRCTC. Manage tickets at https://www.irctc.co.in.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Standard IRCTC reservation message linking strictly to the official irctc.co.in domain.",
+      "hi": "यह आधिकारिक irctc.co.in वेबसाइट वाला सामान्य रेलवे टिकट कन्फर्मेशन SMS है।"
+    }
+  },
+  {
+    "id": "sc_40",
+    "difficulty": "expert",
+    "is_scam": false,
+    "scam_type": "legitimate",
+    "channel": "SMS",
+    "sender": "VK-KOTAKB",
+    "message": "Kotak Bank: Rs.50,000.00 RTGS/IMPS transfer requested from A/c XX7710. OTP is 918204. If NOT initiated by you, call 18602662666 or SMS BLOCK to 9971056767 immediately.",
+    "tactics": [],
+    "red_flags": { "en": [], "hi": [] },
+    "explanation": {
+      "en": "Genuine high-value transaction OTP alert with masked account digits, official Kotak helpline, and zero external URLs.",
+      "hi": "यह आधिकारिक कोटक हेल्पलाइन और मास्क किए गए खाते वाला असली उच्च-राशि ट्रांजैक्शन OTP अलर्ट है, इसमें कोई बाहरी लिंक नहीं है।"
+    }
+  }
+]

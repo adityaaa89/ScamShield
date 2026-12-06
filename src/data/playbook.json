@@ -1,0 +1,588 @@
+[
+  {
+    "id": "fake_kyc_sms",
+    "title": {
+      "en": "Fake KYC & Bank Account Block SMS",
+      "hi": "फर्जी KYC और बैंक खाता बंद होने का SMS"
+    },
+    "summary": {
+      "en": "Scammers send urgent SMS or WhatsApp messages claiming your bank account, PAN, or FASTag will be blocked today unless you update KYC via a link.",
+      "hi": "ठग नकली SMS या WhatsApp भेजकर दावा करते हैं कि यदि आपने दिए गए लिंक से KYC अपडेट नहीं किया तो आपका बैंक खाता, PAN या FASTag आज ही बंद हो जाएगा।"
+    },
+    "primary_tactics": ["urgency", "authority", "fear"],
+    "red_flags": {
+      "en": [
+        "Threatens account suspension, debit freeze, or PAN block within 24 hours",
+        "Uses shortened URLs (bit.ly, tinyurl) or lookalike bank domains instead of official .co.in / .com sites",
+        "Sent from a random 10-digit mobile number instead of an official bank SMS header",
+        "Asks for netbanking password, ATM PIN, CVV, or OTP on a web form"
+      ],
+      "hi": [
+        "24 घंटे के भीतर बैंक खाता, डेबिट कार्ड या PAN बंद होने की धमकी देता है",
+        "आधिकारिक वेबसाइट के बजाय छोटे लिंक (bit.ly) या मिलते-जुलते नकली डोमेन का उपयोग करता है",
+        "आधिकारिक बैंक हेडर के बजाय किसी सामान्य 10-अंकीय मोबाइल नंबर से आता है",
+        "वेब पेज पर नेटबैंकिंग पासवर्ड, ATM PIN, CVV या OTP मांगता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(kyc|pan\\s*card|re-?kyc)\\b.{0,45}\\b(update|verify|expire|suspend|block|freeze|deactivate)\\b",
+      "\\b(account|a/c|netbanking|yono|hdfc|sbi|icici|axis|paytm)\\b.{0,45}\\b(blocked|suspended|closed|expire|deactivated)\\b.{0,30}\\b(today|24\\s*h|hours?|immediately)\\b",
+      "\\b(update|complete)\\s+your\\s+(kyc|pan)\\b"
+    ],
+    "sender_patterns": [
+      "Random +91 10-digit mobile numbers",
+      "Unverified WhatsApp business accounts with bank logos",
+      "SMS headers with lookalike typos instead of official DLT headers"
+    ],
+    "sample_example": "Dear Customer, your SBI YONO account will be blocked today due to pending PAN KYC. Update immediately at http://sbi-kyc-update-example.invalid to avoid freeze.",
+    "actions": [
+      {
+        "step": {
+          "en": "Do not tap any link in the SMS or WhatsApp message.",
+          "hi": "SMS या WhatsApp में दिए गए किसी भी लिंक पर क्लिक न करें।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Open your bank's official app directly or call the number printed on the back of your debit card to verify KYC status.",
+          "hi": "KYC की स्थिति जांचने के लिए सीधे अपने बैंक का आधिकारिक ऐप खोलें या डेबिट कार्ड के पीछे लिखे नंबर पर कॉल करें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "Report the SMS and sender on Chakshu (sancharsaathi.gov.in) and block the number.",
+          "hi": "इस SMS और भेजने वाले नंबर की रिपोर्ट चक्षु पोर्टल (sancharsaathi.gov.in) पर करें और नंबर ब्लॉक करें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "upi_collect_refund",
+    "title": {
+      "en": "UPI Collect Request, QR & Fake Refund Fraud",
+      "hi": "UPI कलेक्ट रिक्वेस्ट, QR और फर्जी रिफंड धोखाधड़ी"
+    },
+    "summary": {
+      "en": "Fraudsters pretend to send you money (OLX buyer, cashback, or refund) and trick you into scanning a QR code or approving a UPI Collect request and entering your UPI PIN.",
+      "hi": "ठग आपको पैसे भेजने (OLX खरीदार, कैशबैक या रिफंड) का नाटक करते हैं और आपको QR कोड स्कैन करने या UPI कलेक्ट रिक्वेस्ट पर अपना UPI PIN डालने के लिए फंसाते हैं।"
+    },
+    "primary_tactics": ["reward", "urgency", "authority"],
+    "red_flags": {
+      "en": [
+        "Claims you must enter your UPI PIN or scan a QR code to RECEIVE money",
+        "Sends a UPI Collect request labeled 'Cashback', 'Refund', or 'OLX Payment'",
+        "Pressures you to approve the prompt before a short timer expires",
+        "Buyer refuses cash-on-delivery and insists on an advance 'verification rupee'"
+      ],
+      "hi": [
+        "दावा करता है कि पैसे प्राप्त करने के लिए आपको UPI PIN डालना होगा या QR कोड स्कैन करना होगा",
+        "'Cashback', 'Refund' या 'Payment' के नाम से UPI कलेक्ट रिक्वेस्ट भेजता है",
+        "टाइमर खत्म होने से पहले तुरंत रिक्वेस्ट स्वीकार करने का दबाव बनाता है",
+        "खरीदार सामान देखे बिना तुरंत एडवांस भुगतान या 'वेरिफिकेशन पेमेंट' की बात करता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(upi\\s*pin|enter\\s*pin|scan\\s*qr)\\b.{0,45}\\b(receive|claim|refund|cashback|credit)\\b",
+      "\\b(collect\\s*request|pay\\s*request|approve\\s*upi)\\b.{0,40}\\b(refund|cashback|prize|olx)\\b",
+      "\\b(scratch\\s*card|cashback\\s*won)\\b.{0,40}\\b(gpay|phonepe|paytm|bhim|upi)\\b"
+    ],
+    "sender_patterns": [
+      "OLX / Quikr / Facebook Marketplace buyers claiming to be army personnel",
+      "Random WhatsApp numbers sending QR screenshots",
+      "Unknown VPA handles (e.g., refund-desk@ybl) sending collect requests"
+    ],
+    "sample_example": "Your refund of Rs 4,999 is ready. Scan this QR code in PhonePe/GPay and enter your UPI PIN to receive the amount in your bank account immediately.",
+    "actions": [
+      {
+        "step": {
+          "en": "Remember: You NEVER need to enter a UPI PIN or scan a QR code to receive money.",
+          "hi": "याद रखें: पैसे प्राप्त करने के लिए कभी भी UPI PIN डालने या QR कोड स्कैन करने की जरूरत नहीं होती।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Decline and block the unknown UPI Collect request inside your UPI app.",
+          "hi": "अपने UPI ऐप में अज्ञात कलेक्ट रिक्वेस्ट को अस्वीकार (Decline) करें और भेजने वाले को ब्लॉक करें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "If money was debited, call 1930 immediately and raise a UPI dispute inside your app.",
+          "hi": "यदि पैसे कट गए हैं, तो तुरंत 1930 पर कॉल करें और अपने UPI ऐप में शिकायत दर्ज करें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "digital_arrest",
+    "title": {
+      "en": "Digital Arrest (Fake Police, CBI & TRAI)",
+      "hi": "डिजिटल अरेस्ट (फर्जी पुलिस, CBI और TRAI)"
+    },
+    "summary": {
+      "en": "Impersonators posing as TRAI, Narcotics, CBI, or Cyber Police claim your Aadhaar or SIM is linked to money laundering or illegal parcels, keeping you isolated on a video call and demanding money.",
+      "hi": "TRAI, नारकोटिक्स, CBI या साइबर पुलिस बनकर ठग दावा करते हैं कि आपका आधार या सिम मनी लॉन्ड्रिंग या अवैध पार्सल से जुड़ा है, आपको वीडियो कॉल पर डराकर अलग रखते हैं और पैसे मांगते हैं।"
+    },
+    "primary_tactics": ["fear", "authority", "isolation"],
+    "red_flags": {
+      "en": [
+        "Claims you are under 'digital arrest' or must stay on Skype/WhatsApp video call continuously",
+        "Orders you not to tell family members, friends, or lawyers ('confidential national security case')",
+        "Shows fake arrest warrants, CBI/ED letterheads, or men in police uniforms over video",
+        "Demands a 'refundable verification deposit' or 'RBI clearance transfer' to prove innocence"
+      ],
+      "hi": [
+        "कहता है कि आप 'डिजिटल अरेस्ट' में हैं और आपको लगातार Skype/WhatsApp वीडियो कॉल पर रहना होगा",
+        "परिवार, दोस्तों या वकील को न बताने का आदेश देता है ('गोपनीय मामला')",
+        "वीडियो कॉल पर नकली गिरफ्तारी वारंट, CBI/ED के लेटरहेड या पुलिस वर्दी दिखाता है",
+        "निर्दोष साबित करने के लिए 'वेरिफिकेशन डिपॉजिट' या 'RBI क्लीयरेंस ट्रांसफर' के नाम पर पैसे मांगता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(digital\\s*arrest|under\\s*surveillance|cyber\\s*police|narcotics|cbi|enforcement\\s*directorate)\\b",
+      "\\b(money\\s*laundering|illegal\\s*parcel|drugs\\s*found|arrest\\s*warrant)\\b.{0,50}\\b(aadhaar|aadhar|sim|mobile|passport)\\b",
+      "\\b(do\\s*not\\s*(tell|inform|disconnect)|stay\\s*on\\s*(video|call|camera))\\b"
+    ],
+    "sender_patterns": [
+      "Automated IVR claiming 'Your mobile number will be disconnected in 2 hours by TRAI'",
+      "WhatsApp or Skype video calls from +91 or international VoIP numbers",
+      "Fake PDF arrest notices bearing Supreme Court, CBI, or Mumbai Police emblems"
+    ],
+    "sample_example": "URGENT NOTICE: Your Aadhaar is linked to a money laundering parcel seized by Customs & CBI. Stay on WhatsApp video call for digital arrest verification. Do not inform anyone.",
+    "actions": [
+      {
+        "step": {
+          "en": "Hang up immediately. Indian law enforcement NEVER conducts arrests or interrogations over WhatsApp/Skype video calls.",
+          "hi": "तुरंत कॉल काट दें। भारतीय पुलिस या जांच एजेंसियां कभी भी WhatsApp या Skype वीडियो कॉल पर गिरफ्तारी या पूछताछ नहीं करतीं।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Talk to a trusted family member right away — scammers rely on keeping you isolated.",
+          "hi": "तुरंत अपने परिवार के किसी भरोसेमंद सदस्य से बात करें — ठग आपको अकेला और डराकर रखना चाहते हैं।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "Report the number and screenshots at cybercrime.gov.in or call 1930.",
+          "hi": "कॉल करने वाले नंबर और स्क्रीनशॉट की रिपोर्ट cybercrime.gov.in पर करें या 1930 पर कॉल करें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "courier_customs_fraud",
+    "title": {
+      "en": "Fake Courier, Delivery & Customs Hold",
+      "hi": "फर्जी कूरियर, डिलीवरी और कस्टम होल्ड ठगी"
+    },
+    "summary": {
+      "en": "Messages claiming a parcel in your name is stuck due to incomplete address, unpaid customs duty, or contraband, pushing you to pay a small fee or call a fake agent.",
+      "hi": "संदेश में दावा किया जाता है कि आपके नाम का पार्सल अधूरे पते, कस्टम शुल्क या संदिग्ध सामान के कारण अटका हुआ है और आपसे फीस भरने या नकली एजेंट को कॉल करने को कहा जाता है।"
+    },
+    "primary_tactics": ["urgency", "fear", "authority"],
+    "red_flags": {
+      "en": [
+        "Claims an unexpected parcel from India Post, Blue Dart, FedEx, or DHL is on hold",
+        "Asks for a small Rs 25–Rs 100 'redelivery fee' on a lookalike tracking URL (to steal card details)",
+        "Or claims illegal items (MDMA, fake passports) were found inside a parcel in your name",
+        "Uses non-official domains instead of indiapost.gov.in, bluedart.com, or delhivery.com"
+      ],
+      "hi": [
+        "बिना किसी ऑर्डर के India Post, Blue Dart, FedEx या DHL पार्सल रुकने का दावा करता है",
+        "कार्ड की जानकारी चुराने के लिए नकली ट्रैकिंग लिंक पर ₹25–₹100 की छोटी 'री-डिलीवरी फीस' मांगता है",
+        "या दावा करता है कि आपके नाम के पार्सल में अवैध सामान (ड्रग्स, नकली पासपोर्ट) मिला है",
+        "आधिकारिक साइट के बजाय संदिग्ध या मिलते-जुलते डोमेन लिंक का उपयोग करता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(india\\s*post|bluedart|delhivery|dtdc|fedex|dhl|parcel|consignment|package)\\b.{0,50}\\b(hold|held|customs|incomplete\\s*address|redelivery|seized|returned)\\b",
+      "\\b(customs\\s*(duty|clearance|fee)|address\\s*update)\\b.{0,45}\\b(pay|rs|inr|link|click)\\b"
+    ],
+    "sender_patterns": [
+      "International numbers (+44, +62, +92) or random +91 SMS/iMessage senders",
+      "Lookalike tracking URLs ending in .top, .xyz, .vip, or .shop"
+    ],
+    "sample_example": "India Post: Your parcel could not be delivered due to incomplete address. Update details and pay Rs 29 redelivery fee within 12 hours at https://indiapost-track-example.invalid.",
+    "actions": [
+      {
+        "step": {
+          "en": "Do not enter debit/credit card details on any tracking link from an SMS.",
+          "hi": "SMS में आए किसी भी ट्रैकिंग लिंक पर अपने डेबिट या क्रेडिट कार्ड की जानकारी न डालें।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Verify any real tracking number manually on the courier's official website.",
+          "hi": "किसी भी असली ट्रैकिंग नंबर की जांच सीधे कूरियर की आधिकारिक वेबसाइट पर जाकर करें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "Block the sender and report phishing links at cybercrime.gov.in.",
+          "hi": "भेजने वाले को ब्लॉक करें और फिशिंग लिंक की रिपोर्ट cybercrime.gov.in पर करें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "part_time_task_job",
+    "title": {
+      "en": "Part-Time Task, YouTube Like & Telegram Job Scam",
+      "hi": "पार्ट-टाइम टास्क, YouTube लाइक और टेलीग्राम जॉब ठगी"
+    },
+    "summary": {
+      "en": "Offers easy daily income (Rs 2,000–8,000/day) for liking YouTube videos, rating hotels, or reviewing products, then demands 'prepaid merchant tasks' on Telegram before locking your money.",
+      "hi": "YouTube वीडियो लाइक करने, होटल रेटिंग देने या रिव्यू लिखने के बदले रोज़ ₹2,000–₹8,000 कमाने का लालच दिया जाता है, और फिर Telegram पर 'प्रीपेड टास्क' में पैसे लगवाकर रकम फंसा ली जाती है।"
+    },
+    "primary_tactics": ["reward", "scarcity", "urgency"],
+    "red_flags": {
+      "en": [
+        "Promises unrealistic daily pay (Rs 1,500–10,000/day) for 10 minutes of work from home",
+        "Asks you to move from WhatsApp to a Telegram 'mentor' or 'receptionist' group",
+        "Pays a tiny initial amount (Rs 150–300) to build trust, then asks you to deposit money for 'VIP / prepaid tasks'",
+        "Impersonates HR from Amazon, Flipkart, Google, or travel agencies"
+      ],
+      "hi": [
+        "घर बैठे 10 मिनट के काम के लिए असामान्य रूप से ज्यादा कमाई (₹1,500–₹10,000/दिन) का वादा करता है",
+        "WhatsApp से हटाकर Telegram के किसी 'मेंटर' या 'रिसेप्शनिस्ट' ग्रुप में जोड़ता है",
+        "भरोसा जीतने के लिए शुरू में ₹150–₹300 देता है, फिर 'प्रीपेड/VIP टास्क' के नाम पर पैसे जमा करने को कहता है",
+        "Amazon, Flipkart, Google या किसी बड़ी कंपनी का HR बनकर संदेश भेजता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(part-?time|work\\s*from\\s*home|wfh|daily\\s*income|earn\\s*(rs|inr|₹)?\\s*\\d{3,5})\\b.{0,50}\\b(like|subscribe|review|rating|telegram|whatsapp|task)\\b",
+      "\\b(prepaid\\s*task|merchant\\s*task|youtube\\s*like|hotel\\s*review)\\b.{0,45}\\b(salary|earn|commission|telegram)\\b"
+    ],
+    "sender_patterns": [
+      "Random WhatsApp messages starting with 'Hello, I am HR from...'",
+      "International numbers (+84, +62, +234) or newly created Telegram handles"
+    ],
+    "sample_example": "Hello! Earn Rs 3,000 to Rs 8,000 daily from home by just liking YouTube videos and rating hotels. Limited slots today! Message our Telegram HR to claim your Rs 200 joining bonus.",
+    "actions": [
+      {
+        "step": {
+          "en": "Never pay or deposit money to unlock earnings, commissions, or job 'tasks'.",
+          "hi": "कमाई, कमीशन या किसी 'टास्क' को अनलॉक करने के लिए कभी भी पैसे जमा न करें।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Leave the Telegram group and block the recruiter immediately.",
+          "hi": "Telegram ग्रुप तुरंत छोड़ दें और संपर्क करने वाले को ब्लॉक करें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "If you already transferred money, call 1930 and submit all UPI IDs and Telegram screenshots at cybercrime.gov.in.",
+          "hi": "यदि आपने पैसे भेज दिए हैं, तो 1930 पर कॉल करें और सभी UPI ID व Telegram स्क्रीनशॉट cybercrime.gov.in पर जमा करें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "electricity_bill_threat",
+    "title": {
+      "en": "Electricity / Gas Bill Disconnection Threat",
+      "hi": "बिजली या गैस कनेक्शन काटने की धमकी"
+    },
+    "summary": {
+      "en": "SMS or WhatsApp claiming your power or piped gas will be disconnected tonight at 9:30 PM due to an unpaid bill, telling you to call a personal mobile number or install a remote-access app.",
+      "hi": "SMS या WhatsApp पर दावा किया जाता है कि बिल अपडेट न होने के कारण आज रात 9:30 बजे आपकी बिजली या गैस काट दी जाएगी, और आपको किसी व्यक्तिगत नंबर पर कॉल करने या रिमोट ऐप इंस्टॉल करने को कहा जाता है।"
+    },
+    "primary_tactics": ["urgency", "fear", "authority"],
+    "red_flags": {
+      "en": [
+        "Threatens disconnection tonight (often '9:30 PM tonight') unless you call immediately",
+        "Gives a personal 10-digit mobile number to contact an 'electricity officer'",
+        "Asks you to install AnyDesk, TeamViewer, or QuickSupport to 'update your bill'",
+        "Does not include your genuine consumer number or meter details"
+      ],
+      "hi": [
+        "तुरंत कॉल न करने पर आज रात (अक्सर 'रात 9:30 बजे') बिजली काटने की धमकी देता है",
+        "किसी 'बिजली अधिकारी' से बात करने के लिए एक सामान्य 10-अंकीय मोबाइल नंबर देता है",
+        "बिल अपडेट करने के नाम पर AnyDesk, TeamViewer या QuickSupport ऐप इंस्टॉल करने को कहता है",
+        "संदेश में आपका असली कंज्यूमर नंबर या मीटर विवरण नहीं होता"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(electricity|power|bijli|gas|bescom|msedcl|mahavitaran|tata\\s*power|adani)\\b.{0,50}\\b(disconnect|cut\\s*off|ka?a?t|tonight|9:?30\\s*pm|previous\\s*month\\s*bill)\\b",
+      "\\b(bill\\s*(?:was\\s*)?not\\s*updated?|power\\s*will\\s*be\\s*disconnected|bijli\\s*ka?a?t)\\b"
+    ],
+    "sender_patterns": [
+      "Random +91 personal mobile numbers via SMS or WhatsApp",
+      "Messages naming a 'Billing Officer' with a personal phone number"
+    ],
+    "sample_example": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Immediately call our officer at +91-9XXXX00000.",
+    "actions": [
+      {
+        "step": {
+          "en": "Do NOT call the mobile number in the message and NEVER install AnyDesk, TeamViewer, or any APK.",
+          "hi": "संदेश में दिए गए मोबाइल नंबर पर कॉल न करें और कभी भी AnyDesk, TeamViewer या कोई APK इंस्टॉल न करें।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Check your actual bill status on your state DISCOM's official app or trusted UPI bill-pay section.",
+          "hi": "अपने बिल की असली स्थिति बिजली विभाग के आधिकारिक ऐप या भरोसेमंद UPI बिल-पे सेक्शन में जांचें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "Report the scam number on Chakshu (sancharsaathi.gov.in).",
+          "hi": "इस नंबर की रिपोर्ट चक्षु पोर्टल (sancharsaathi.gov.in) पर करें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "lottery_prize_scam",
+    "title": {
+      "en": "Lottery, KBC & Lucky Draw Prize Scam",
+      "hi": "लॉटरी, KBC और लकी ड्रॉ इनाम ठगी"
+    },
+    "summary": {
+      "en": "Claims you won a massive cash prize or car from KBC, Reliance Jio, or an e-commerce lucky draw, then asks for 'GST, processing, or RBI clearance fees' before releasing the prize.",
+      "hi": "दावा किया जाता है कि आपने KBC, Jio या किसी लकी ड्रॉ में बड़ा नकद इनाम या कार जीती है, और फिर इनाम देने से पहले 'GST, प्रोसेसिंग या RBI क्लीयरेंस फीस' मांगी जाती है।"
+    },
+    "primary_tactics": ["reward", "scarcity", "authority"],
+    "red_flags": {
+      "en": [
+        "Claims you won Rs 25 lakh or a car in a contest you never entered",
+        "Uses WhatsApp voice notes, fake Amitabh Bachchan / KBC posters, or forged RBI letters",
+        "Asks for advance 'GST', 'file charge', 'customs', or 'security deposit' to unlock the prize",
+        "Tells you to keep the win secret until the transfer completes"
+      ],
+      "hi": [
+        "ऐसे कॉन्टेस्ट में ₹25 लाख या कार जीतने का दावा करता है जिसमें आपने कभी भाग ही नहीं लिया",
+        "WhatsApp वॉइस नोट, KBC के नकली पोस्टर या RBI के जाली पत्र भेजता है",
+        "इनाम पाने के लिए पहले 'GST', 'फाइल चार्ज' या 'सिक्योरिटी डिपॉजिट' जमा करने को कहता है",
+        "पैसे आने तक जीत की बात किसी को न बताने की सलाह देता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(kbc|kaun\\s*banega\\s*crorepati|lucky\\s*draw|lottery|bumper\\s*prize|congratulations\\s*you\\s*won)\\b",
+      "\\b(won\\s*(rs|inr|₹)?\\s*\\d+\\s*(lakh|crore)|jio\\s*lucky\\s*draw)\\b.{0,50}\\b(claim|fee|gst|processing|whatsapp)\\b"
+    ],
+    "sender_patterns": [
+      "WhatsApp messages from +92 or +91 numbers with KBC/Jio profile photos",
+      "Fake certificate PDFs mentioning RBI, SBI, or Sony TV"
+    ],
+    "sample_example": "Congratulations! Your mobile number has won Rs 25,00,000 in the KBC All India WhatsApp Lucky Draw. Contact Manager Rana Pratap on WhatsApp and pay Rs 4,500 processing GST to claim.",
+    "actions": [
+      {
+        "step": {
+          "en": "Never pay a fee, tax, or deposit to receive a prize or lottery.",
+          "hi": "किसी भी इनाम या लॉटरी को पाने के लिए कभी भी कोई फीस, टैक्स या डिपॉजिट न दें।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Ignore, block, and report the WhatsApp account inside the app.",
+          "hi": "इस संदेश को अनदेखा करें, नंबर को ब्लॉक करें और WhatsApp में रिपोर्ट करें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "Warn elderly family members, as KBC/lottery WhatsApp scams frequently target them.",
+          "hi": "घर के बुजुर्ग सदस्यों को भी इसके बारे में सचेत करें, क्योंकि वे अक्सर ऐसे इनाम वाले झांसे में आ जाते हैं।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "loan_app_harassment",
+    "title": {
+      "en": "Instant Loan App & Extortion Scam",
+      "hi": "फर्जी इंस्टेंट लोन ऐप और ब्लैकमेलिंग ठगी"
+    },
+    "summary": {
+      "en": "Unregulated APK loan apps promise zero-document instant loans, steal your phone contacts and gallery permissions, and then blackmail you with morphed images even after repayment.",
+      "hi": "फर्जी लोन ऐप (APK) बिना दस्तावेज़ तुरंत लोन का लालच देते हैं, आपके फोन के कॉन्टैक्ट्स और गैलरी चुरा लेते हैं, और पैसे लौटाने के बाद भी नकली/एडिटेड फोटो भेजकर ब्लैकमेल करते हैं।"
+    },
+    "primary_tactics": ["reward", "fear", "urgency"],
+    "red_flags": {
+      "en": [
+        "Offers instant loan approval without CIBIL check via a WhatsApp link or downloadable .apk file",
+        "App is not on Google Play Store or is not backed by an RBI-registered NBFC",
+        "Demands access to contacts, call logs, and photo gallery during installation",
+        "Threatens to send morphed photos to your contacts unless you pay exorbitant 'interest'"
+      ],
+      "hi": [
+        "WhatsApp लिंक या सीधे .apk फाइल के जरिए बिना CIBIL जांच तुरंत लोन देने का दावा करता है",
+        "ऐप Google Play Store पर नहीं है या किसी RBI-पंजीकृत NBFC से जुड़ा नहीं है",
+        "इंस्टॉल करते समय आपके कॉन्टैक्ट्स, कॉल लॉग और फोटो गैलरी की अनुमति मांगता है",
+        "अत्यधिक ब्याज न देने पर आपके कॉन्टैक्ट्स को एडिटेड फोटो भेजने की धमकी देता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(instant\\s*loan|no\\s*cibil|zero\\s*document|approved\\s*loan)\\b.{0,45}\\b(apk|download|whatsapp|minutes)\\b",
+      "\\b(repay\\s*within\\s*7\\s*days|send\\s*your\\s*(photo|contacts)|morphed)\\b"
+    ],
+    "sender_patterns": [
+      "WhatsApp messages sharing direct .apk download links",
+      "Abusive recovery calls from rotating VoIP or virtual numbers"
+    ],
+    "sample_example": "Pre-approved Instant Loan Rs 50,000 in 5 minutes! No CIBIL, no paperwork. Download our special CashFast.apk link now and allow permissions for instant disbursal.",
+    "actions": [
+      {
+        "step": {
+          "en": "Never install .apk loan files sent over SMS, WhatsApp, or Telegram. Verify lenders on RBI Sachet (sachet.rbi.org.in).",
+          "hi": "SMS, WhatsApp या Telegram से भेजी गई कोई भी .apk फाइल इंस्टॉल न करें। लोन ऐप की जांच RBI Sachet पर करें।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "If already installed, turn off internet, revoke app permissions, uninstall it, and preserve screenshots of threats.",
+          "hi": "यदि ऐप इंस्टॉल हो गया है, तो इंटरनेट बंद करें, ऐप की अनुमतियां हटाएं, उसे अनइंस्टॉल करें और धमकियों के स्क्रीनशॉट संभालकर रखें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "File a complaint immediately at cybercrime.gov.in (Women/Cyber Harassment & Financial Fraud) and inform your close contacts not to engage with unknown calls.",
+          "hi": "तुरंत cybercrime.gov.in पर शिकायत दर्ज करें और अपने नजदीकी कॉन्टैक्ट्स को पहले से सूचित कर दें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "fake_customer_care",
+    "title": {
+      "en": "Fake Customer Care & Remote Access Scam",
+      "hi": "फर्जी कस्टमर केयर और रिमोट एक्सेस ठगी"
+    },
+    "summary": {
+      "en": "Fake helpline numbers planted on Google Search, Maps, or social media trick callers into installing AnyDesk, TeamViewer, or RustDesk, or sharing card/OTP details to process a 'refund'.",
+      "hi": "Google सर्च, मैप्स या सोशल मीडिया पर डाले गए नकली कस्टमर केयर नंबर कॉल करने वालों को 'रिफंड' के नाम पर AnyDesk, TeamViewer या RustDesk इंस्टॉल करने या OTP/कार्ड विवरण देने के लिए फंसाते हैं।"
+    },
+    "primary_tactics": ["authority", "urgency", "fear"],
+    "red_flags": {
+      "en": [
+        "Helpline number found via a random Google Search snippet, Maps pin, or social media reply instead of the official app/site",
+        "Agent asks you to install AnyDesk, TeamViewer, QuickSupport, RustDesk, or screen-sharing apps",
+        "Asks you to enter a 9-digit remote access code or fill a Google Form with card/UPI PIN",
+        "Claims a Rs 1 or Rs 10 'test transaction' is required to process your refund"
+      ],
+      "hi": [
+        "आधिकारिक ऐप/वेबसाइट के बजाय Google सर्च, मैप्स या सोशल मीडिया कमेंट से मिला हेल्पलाइन नंबर",
+        "एजेंट आपसे AnyDesk, TeamViewer, QuickSupport या स्क्रीन-शेयरिंग ऐप डाउनलोड करने को कहता है",
+        "रिमोट एक्सेस का 9-अंकीय कोड मांगता है या Google Form में कार्ड/UPI विवरण भरने को कहता है",
+        "रिफंड प्रोसेस करने के लिए ₹1 या ₹10 का 'टेस्ट ट्रांजैक्शन' करने को कहता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(anydesk|teamviewer|quicksupport|rustdesk|ammyy|screen\\s*share)\\b",
+      "\\b(customer\\s*care|helpline|toll\\s*free|refund\\s*department)\\b.{0,50}\\b(install|code|otp|1\\s*rupee|google\\s*form)\\b"
+    ],
+    "sender_patterns": [
+      "10-digit mobile numbers posing as bank, airline, or Swiggy/Zomato support",
+      "Bot replies to public Twitter/X or Facebook complaint posts"
+    ],
+    "sample_example": "Dear user, sorry for your failed order. To get instant refund, call our senior support executive at +91-9XXXX00000 and download AnyDesk Support to verify your UPI ID.",
+    "actions": [
+      {
+        "step": {
+          "en": "Hang up immediately if any 'support agent' asks you to install AnyDesk, TeamViewer, or share your screen.",
+          "hi": "यदि कोई 'सपोर्ट एजेंट' AnyDesk, TeamViewer इंस्टॉल करने या स्क्रीन शेयर करने को कहे, तो तुरंत कॉल काट दें।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Always look up customer care numbers strictly inside the official app or official domain.",
+          "hi": "कस्टमर केयर नंबर हमेशा केवल आधिकारिक ऐप या आधिकारिक वेबसाइट के भीतर से ही लें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "If you shared remote access, disconnect Wi-Fi/mobile data immediately, uninstall the app, and call 1930.",
+          "hi": "यदि आपने रिमोट एक्सेस दे दिया है, तो तुरंत Wi-Fi/मोबाइल डेटा बंद करें, ऐप हटाएं और 1930 पर कॉल करें।"
+        },
+        "priority": 3
+      }
+    ]
+  },
+  {
+    "id": "investment_trading_group",
+    "title": {
+      "en": "Fake Stock Trading, IPO & Crypto Group Scam",
+      "hi": "फर्जी स्टॉक ट्रेडिंग, IPO और क्रिप्टो ग्रुप ठगी"
+    },
+    "summary": {
+      "en": "WhatsApp/Telegram VIP groups impersonate SEBI-registered analysts or brokerage houses, show fake 200% profits on a clone trading app, and block withdrawals with 'tax' or 'margin' demands.",
+      "hi": "WhatsApp/Telegram के VIP ग्रुप SEBI-पंजीकृत विश्लेषक या ब्रोकर बनकर नकली ट्रेडिंग ऐप पर 200% मुनाफा दिखाते हैं और फिर 'टैक्स' या 'मार्जिन' के नाम पर निकासी रोककर पैसे हड़प लेते हैं।"
+    },
+    "primary_tactics": ["reward", "authority", "scarcity"],
+    "red_flags": {
+      "en": [
+        "Added without consent to a WhatsApp/Telegram group named after famous investors or brokerages",
+        "Promises guaranteed daily returns, upper-circuit stock tips, or discounted 'institutional IPO allotment'",
+        "Asks you to download a trading app via an external link instead of official NSE/BSE/Play Store brokers",
+        "Asks for extra '20% profit tax' or 'withdrawal fee' when you try to cash out"
+      ],
+      "hi": [
+        "आपकी अनुमति के बिना किसी प्रसिद्ध निवेशक या ब्रोकरेज के नाम वाले WhatsApp/Telegram ग्रुप में जोड़ा जाता है",
+        "गारंटीड दैनिक मुनाफे, अपर-सर्किट टिप्स या सस्ते 'इंस्टीट्यूशनल IPO' का वादा करता है",
+        "Play Store के असली ब्रोकर के बजाय किसी बाहरी लिंक से नकली ट्रेडिंग ऐप डाउनलोड करने को कहता है",
+        "पैसे निकालने (withdrawal) की कोशिश करने पर 20% 'प्रॉफिट टैक्स' या 'निकासी शुल्क' जमा करने को कहता है"
+      ]
+    },
+    "regex_triggers": [
+      "\\b(guaranteed\\s*return|upper\\s*circuit|institutional\\s*ipo|vip\\s*trading\\s*group|sebi\\s*registered\\s*tips)\\b",
+      "\\b(profit\\s*tax|withdrawal\\s*fee|unlock\\s*withdrawal|crypto\\s*doubler)\\b.{0,45}\\b(deposit|pay|transfer)\\b"
+    ],
+    "sender_patterns": [
+      "Bulk WhatsApp group invites from unknown 'assistant' numbers",
+      "Clone broker apps with names resembling Zerodha, Groww, Motilal Oswal, or Morgan Stanley"
+    ],
+    "sample_example": "Join our SEBI-certified Institutional Block Trading VIP Group! Guaranteed 15-30% weekly returns on upper-circuit stocks and pre-IPO allotments. Download our institutional APK to start.",
+    "actions": [
+      {
+        "step": {
+          "en": "Exit and report the WhatsApp/Telegram group. No genuine SEBI-registered entity guarantees fixed stock returns.",
+          "hi": "WhatsApp/Telegram ग्रुप से तुरंत बाहर निकलें और रिपोर्ट करें। कोई भी असली SEBI-पंजीकृत संस्था निश्चित मुनाफे की गारंटी नहीं देती।"
+        },
+        "priority": 1
+      },
+      {
+        "step": {
+          "en": "Never pay extra 'tax' or 'clearance fees' to withdraw funds from a suspicious trading app.",
+          "hi": "किसी संदिग्ध ट्रेडिंग ऐप से पैसे निकालने के लिए कभी भी अतिरिक्त 'टैक्स' या 'फीस' जमा न करें।"
+        },
+        "priority": 2
+      },
+      {
+        "step": {
+          "en": "Verify brokers at sebi.gov.in and report financial losses immediately at 1930 or cybercrime.gov.in.",
+          "hi": "ब्रोकर की जांच sebi.gov.in पर करें और आर्थिक नुकसान की रिपोर्ट तुरंत 1930 या cybercrime.gov.in पर करें।"
+        },
+        "priority": 3
+      }
+    ]
+  }
+]

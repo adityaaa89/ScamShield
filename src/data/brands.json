@@ -1,0 +1,352 @@
+[
+  {
+    "id": "sbi",
+    "name": "State Bank of India (SBI)",
+    "category": "bank",
+    "official_domains": ["sbi.co.in", "onlinesbi.sbi", "yonosbi.com", "sbi.bank.in"],
+    "spoof_keywords": ["sbi", "yono", "onlinesbi", "sbi-kyc", "sbiyono", "sbi-alert"]
+  },
+  {
+    "id": "hdfc",
+    "name": "HDFC Bank",
+    "category": "bank",
+    "official_domains": ["hdfcbank.com", "hdfc.com", "hdfcbank.net.in"],
+    "spoof_keywords": ["hdfc", "hdfcbank", "hdfc-kyc", "hdfc-netbanking", "hdfcrewards"]
+  },
+  {
+    "id": "icici",
+    "name": "ICICI Bank",
+    "category": "bank",
+    "official_domains": ["icicibank.com", "icici.com", "imobilepay.com"],
+    "spoof_keywords": ["icici", "icicibank", "imobile", "icici-kyc", "icicirewards"]
+  },
+  {
+    "id": "axis",
+    "name": "Axis Bank",
+    "category": "bank",
+    "official_domains": ["axisbank.com", "axis.bank.in"],
+    "spoof_keywords": ["axis", "axisbank", "axis-kyc", "axismobile", "axis-support"]
+  },
+  {
+    "id": "kotak",
+    "name": "Kotak Mahindra Bank",
+    "category": "bank",
+    "official_domains": ["kotak.com", "kotak811.com"],
+    "spoof_keywords": ["kotak", "kotakbank", "kotak811", "kotak-kyc"]
+  },
+  {
+    "id": "pnb",
+    "name": "Punjab National Bank (PNB)",
+    "category": "bank",
+    "official_domains": ["pnbindia.in", "netpnb.com", "pnbone.in"],
+    "spoof_keywords": ["pnb", "pnbindia", "pnbone", "pnb-kyc", "netpnb"]
+  },
+  {
+    "id": "bob",
+    "name": "Bank of Baroda",
+    "category": "bank",
+    "official_domains": ["bankofbaroda.in", "bobibanking.com", "bobworld.com"],
+    "spoof_keywords": ["bankofbaroda", "bobworld", "bobibanking", "bob-kyc"]
+  },
+  {
+    "id": "canara",
+    "name": "Canara Bank",
+    "category": "bank",
+    "official_domains": ["canarabank.com", "canarabank.in"],
+    "spoof_keywords": ["canara", "canarabank", "canara-kyc", "canaraai1"]
+  },
+  {
+    "id": "unionbank",
+    "name": "Union Bank of India",
+    "category": "bank",
+    "official_domains": ["unionbankofindia.co.in", "unionbankonline.co.in"],
+    "spoof_keywords": ["unionbank", "unionbankofindia", "vyom", "union-kyc"]
+  },
+  {
+    "id": "indusind",
+    "name": "IndusInd Bank",
+    "category": "bank",
+    "official_domains": ["indusind.com"],
+    "spoof_keywords": ["indusind", "indusmobile", "indusind-kyc"]
+  },
+  {
+    "id": "yesbank",
+    "name": "YES BANK",
+    "category": "bank",
+    "official_domains": ["yesbank.in"],
+    "spoof_keywords": ["yesbank", "iris-yesbank", "yesbank-kyc"]
+  },
+  {
+    "id": "idfcfirst",
+    "name": "IDFC FIRST Bank",
+    "category": "bank",
+    "official_domains": ["idfcfirstbank.com"],
+    "spoof_keywords": ["idfc", "idfcfirst", "idfcfirstbank", "idfc-kyc"]
+  },
+  {
+    "id": "federal",
+    "name": "Federal Bank",
+    "category": "bank",
+    "official_domains": ["federalbank.co.in"],
+    "spoof_keywords": ["federalbank", "fedmobile", "federal-kyc"]
+  },
+  {
+    "id": "indianbank",
+    "name": "Indian Bank",
+    "category": "bank",
+    "official_domains": ["indianbank.in", "indianbank.net.in"],
+    "spoof_keywords": ["indianbank", "indpay", "indoasis", "indianbank-kyc"]
+  },
+  {
+    "id": "centralbank",
+    "name": "Central Bank of India",
+    "category": "bank",
+    "official_domains": ["centralbankofindia.co.in"],
+    "spoof_keywords": ["centralbank", "centmobile", "cbi-kyc"]
+  },
+  {
+    "id": "bankofindia",
+    "name": "Bank of India",
+    "category": "bank",
+    "official_domains": ["bankofindia.co.in"],
+    "spoof_keywords": ["bankofindia", "boimobile", "boi-kyc"]
+  },
+  {
+    "id": "paytm",
+    "name": "Paytm",
+    "category": "upi",
+    "official_domains": ["paytm.com", "paytmbank.com"],
+    "spoof_keywords": ["paytm", "paytm-kyc", "paytmcashback", "paytmcare", "paytmmall"]
+  },
+  {
+    "id": "phonepe",
+    "name": "PhonePe",
+    "category": "upi",
+    "official_domains": ["phonepe.com"],
+    "spoof_keywords": ["phonepe", "phonepay", "phonepe-reward", "phonepecare", "phonepe-cashback"]
+  },
+  {
+    "id": "gpay",
+    "name": "Google Pay (GPay)",
+    "category": "upi",
+    "official_domains": ["pay.google.com", "support.google.com"],
+    "spoof_keywords": ["gpay", "googlepay", "gpay-reward", "gpaycashback", "gpay-support"]
+  },
+  {
+    "id": "bhim",
+    "name": "BHIM UPI",
+    "category": "upi",
+    "official_domains": ["bhimupi.org.in"],
+    "spoof_keywords": ["bhim", "bhimupi", "bhim-cashback", "bhim-support"]
+  },
+  {
+    "id": "npci",
+    "name": "NPCI",
+    "category": "upi",
+    "official_domains": ["npci.org.in"],
+    "spoof_keywords": ["npci", "upi-npci", "npci-verify", "npci-dispute"]
+  },
+  {
+    "id": "amazonpay",
+    "name": "Amazon Pay India",
+    "category": "upi",
+    "official_domains": ["amazon.in", "amazonpay.in"],
+    "spoof_keywords": ["amazonpay", "amazon-pay", "amazonpay-reward", "amazon-kyc"]
+  },
+  {
+    "id": "cred",
+    "name": "CRED",
+    "category": "upi",
+    "official_domains": ["cred.club"],
+    "spoof_keywords": ["cred", "credclub", "cred-reward", "cred-support"]
+  },
+  {
+    "id": "razorpay",
+    "name": "Razorpay",
+    "category": "upi",
+    "official_domains": ["razorpay.com"],
+    "spoof_keywords": ["razorpay", "razorpay-refund", "razorpay-verify"]
+  },
+  {
+    "id": "mobikwik",
+    "name": "MobiKwik",
+    "category": "upi",
+    "official_domains": ["mobikwik.com"],
+    "spoof_keywords": ["mobikwik", "mobikwik-kyc", "mobikwik-care"]
+  },
+  {
+    "id": "freecharge",
+    "name": "Freecharge",
+    "category": "upi",
+    "official_domains": ["freecharge.in"],
+    "spoof_keywords": ["freecharge", "freecharge-kyc", "freecharge-cashback"]
+  },
+  {
+    "id": "indiapost",
+    "name": "India Post",
+    "category": "courier",
+    "official_domains": ["indiapost.gov.in"],
+    "spoof_keywords": ["indiapost", "india-post", "postoffice", "indiapost-track", "daksevak"]
+  },
+  {
+    "id": "bluedart",
+    "name": "Blue Dart",
+    "category": "courier",
+    "official_domains": ["bluedart.com"],
+    "spoof_keywords": ["bluedart", "blue-dart", "bluedart-track", "bluedart-customs"]
+  },
+  {
+    "id": "delhivery",
+    "name": "Delhivery",
+    "category": "courier",
+    "official_domains": ["delhivery.com"],
+    "spoof_keywords": ["delhivery", "delhivery-track", "delhivery-parcel", "delhiverycare"]
+  },
+  {
+    "id": "dtdc",
+    "name": "DTDC Express",
+    "category": "courier",
+    "official_domains": ["dtdc.in", "dtdc.com"],
+    "spoof_keywords": ["dtdc", "dtdc-courier", "dtdc-track", "dtdccare"]
+  },
+  {
+    "id": "fedex_india",
+    "name": "FedEx India",
+    "category": "courier",
+    "official_domains": ["fedex.com"],
+    "spoof_keywords": ["fedex", "fedex-india", "fedex-customs", "fedex-parcel"]
+  },
+  {
+    "id": "dhl_india",
+    "name": "DHL India",
+    "category": "courier",
+    "official_domains": ["dhl.com", "dhl.co.in"],
+    "spoof_keywords": ["dhl", "dhl-india", "dhl-customs", "dhl-express-verify"]
+  },
+  {
+    "id": "ecomexpress",
+    "name": "Ecom Express",
+    "category": "courier",
+    "official_domains": ["ecomexpress.in"],
+    "spoof_keywords": ["ecomexpress", "ecom-express", "ecom-parcel"]
+  },
+  {
+    "id": "xpressbees",
+    "name": "Xpressbees",
+    "category": "courier",
+    "official_domains": ["xpressbees.com"],
+    "spoof_keywords": ["xpressbees", "xpressbees-track", "xpress-parcel"]
+  },
+  {
+    "id": "flipkart",
+    "name": "Flipkart",
+    "category": "courier",
+    "official_domains": ["flipkart.com"],
+    "spoof_keywords": ["flipkart", "flipkart-prize", "flipkart-lucky", "flipkartcare", "ekart"]
+  },
+  {
+    "id": "amazon_india",
+    "name": "Amazon India",
+    "category": "courier",
+    "official_domains": ["amazon.in"],
+    "spoof_keywords": ["amazon", "amazon-in", "amazon-prize", "amazon-job", "amazon-task"]
+  },
+  {
+    "id": "epfo",
+    "name": "EPFO (Employees' Provident Fund Organisation)",
+    "category": "government",
+    "official_domains": ["epfindia.gov.in", "unifiedportal-mem.epfindia.gov.in"],
+    "spoof_keywords": ["epfo", "epfindia", "uan-kyc", "pf-claim", "epfo-kyc"]
+  },
+  {
+    "id": "incometax",
+    "name": "Income Tax Department India",
+    "category": "government",
+    "official_domains": ["incometax.gov.in", "incometaxindia.gov.in"],
+    "spoof_keywords": ["incometax", "itr-refund", "tax-refund", "efiling-incometax", "pan-aadhaar"]
+  },
+  {
+    "id": "uidai",
+    "name": "UIDAI (Aadhaar)",
+    "category": "government",
+    "official_domains": ["uidai.gov.in", "myaadhaar.uidai.gov.in"],
+    "spoof_keywords": ["uidai", "aadhaar", "aadhar", "myaadhaar", "aadhaar-update"]
+  },
+  {
+    "id": "bescom",
+    "name": "BESCOM (Bangalore Electricity)",
+    "category": "utility",
+    "official_domains": ["bescom.karnataka.gov.in", "bescom.co.in"],
+    "spoof_keywords": ["bescom", "bescom-bill", "bescom-disconnect", "bescom-pay"]
+  },
+  {
+    "id": "msedcl",
+    "name": "MSEDCL (Mahavitaran)",
+    "category": "utility",
+    "official_domains": ["mahadiscom.in"],
+    "spoof_keywords": ["msedcl", "mahadiscom", "mahavitaran", "electricity-bill", "power-disconnect"]
+  },
+  {
+    "id": "tatapower",
+    "name": "Tata Power",
+    "category": "utility",
+    "official_domains": ["tatapower.com", "tatapower-ddl.com"],
+    "spoof_keywords": ["tatapower", "tata-power", "tatapower-bill", "tatapower-disconnect"]
+  },
+  {
+    "id": "adanielectricity",
+    "name": "Adani Electricity Mumbai",
+    "category": "utility",
+    "official_domains": ["adanielectricity.com"],
+    "spoof_keywords": ["adanielectricity", "adani-power", "adani-bill", "adani-disconnect"]
+  },
+  {
+    "id": "trai",
+    "name": "TRAI (Telecom Regulatory Authority of India)",
+    "category": "government",
+    "official_domains": ["trai.gov.in", "sancharsaathi.gov.in"],
+    "spoof_keywords": ["trai", "trai-sim", "sim-block", "dot-trai", "telecom-disconnect"]
+  },
+  {
+    "id": "cybercrime",
+    "name": "National Cyber Crime Reporting Portal (I4C)",
+    "category": "government",
+    "official_domains": ["cybercrime.gov.in", "i4c.mha.gov.in"],
+    "spoof_keywords": ["cybercrime", "cyber-police", "cbi-cyber", "digital-arrest", "ncrp"]
+  },
+  {
+    "id": "rbi",
+    "name": "Reserve Bank of India (RBI)",
+    "category": "government",
+    "official_domains": ["rbi.org.in", "sachet.rbi.org.in"],
+    "spoof_keywords": ["rbi", "reservebank", "rbi-clearance", "rbi-fee", "rbi-lottery"]
+  },
+  {
+    "id": "sebi",
+    "name": "SEBI (Securities and Exchange Board of India)",
+    "category": "government",
+    "official_domains": ["sebi.gov.in", "scores.sebi.gov.in"],
+    "spoof_keywords": ["sebi", "sebi-registered", "sebi-ipo", "sebi-trading"]
+  },
+  {
+    "id": "passportseva",
+    "name": "Passport Seva India",
+    "category": "government",
+    "official_domains": ["passportindia.gov.in"],
+    "spoof_keywords": ["passportseva", "passportindia", "passport-police-verify"]
+  },
+  {
+    "id": "digilocker",
+    "name": "DigiLocker",
+    "category": "government",
+    "official_domains": ["digilocker.gov.in"],
+    "spoof_keywords": ["digilocker", "digi-locker", "digilocker-kyc"]
+  },
+  {
+    "id": "irctc",
+    "name": "IRCTC",
+    "category": "government",
+    "official_domains": ["irctc.co.in"],
+    "spoof_keywords": ["irctc", "irctc-refund", "irctc-ticket", "indianrailways-refund"]
+  }
+]
