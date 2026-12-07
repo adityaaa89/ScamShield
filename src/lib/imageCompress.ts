@@ -5,8 +5,8 @@ export interface CompressedImageResult {
   height: number;
 }
 
-const MAX_DIMENSION = 1400;
-const MAX_TARGET_BYTES = 2.5 * 1024 * 1024; // 2.5 MB
+const MAX_DIMENSION = 1200;
+const MAX_TARGET_BYTES = 1.2 * 1024 * 1024; // 1.2 MB
 
 function estimateBase64Bytes(dataUrl: string): number {
   const idx = dataUrl.indexOf(",");
@@ -55,7 +55,7 @@ export async function compressImageFile(
     ctx.fillRect(0, 0, targetWidth, targetHeight);
     ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
 
-    let quality = 0.85;
+    let quality = 0.82;
     let dataUrl = canvas.toDataURL("image/jpeg", quality);
     let sizeBytes = estimateBase64Bytes(dataUrl);
 

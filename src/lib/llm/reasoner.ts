@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type, type Schema } from "@google/genai";
+import { Type, type Schema } from "@google/genai";
 import playbookData from "../../data/playbook.json";
 import {
   VerdictResponseSchema,
@@ -17,20 +17,21 @@ import { analyzeUrls } from "../detection/urlAnalyzer";
 
 const PLAYBOOK = playbookData as PlaybookEntry[];
 
-const GEMINI_MODELS = [
+const GEMINI_PRIMARY_MODEL = "gemini-2.5-flash";
+const GEMINI_WAVE2_MODELS = [
   "gemini-2.5-flash",
-  "gemini-3.1-flash-lite",
-  "gemini-3.5-flash",
   "gemini-3.6-flash",
-  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite",
 ];
+const GEMINI_WAVE3_MODELS = ["gemini-3.5-flash", "gemini-3.8-flash"];
 const GROQ_TEXT_MODELS = [
   "openai/gpt-oss-20b",
   "qwen/qwen3.8-27b",
   "llama-3.3-70b-versatile",
 ];
 const TEXT_TIMEOUT_MS = 8000;
-const VISION_TIMEOUT_MS = 12000;
+const VISION_PRIMARY_TIMEOUT_MS = 22000;
+const VISION_BACKUP_TIMEOUT_MS = 15000;
 
 export interface ParsedImageInput {
   mimeType: string;
@@ -402,24 +403,28 @@ async function withTimeout<T>(
   }
 }
 
+function formatErrorMessage(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  if (typeof err === "string") return err;
+  try {
+    return JSON.stringify(err);
+  } catch {
+    return String(err);
+  }
+}
+
 async function callGeminiModel(
   model: string,
   input: ReasonerInput,
+  timeoutMs: number = input.type === "image"
+    ? VISION_PRIMARY_TIMEOUT_MS
+    : TEXT_TIMEOUT_MS,
 ): Promise<RawLlmOutput> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY missing");
   }
 
-  const ai = new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      // Fail over immediately on 429/503 instead of burning 15s on SDK backoff sleeps
-      retryOptions: { attempts: 1 },
-    },
-  });
-  const timeoutMs =
-    input.type === "image" ? VISION_TIMEOUT_MS : TEXT_TIMEOUT_MS;
   const userPrompt = buildUserPrompt(
     input.type,
     input.maskedContent,
@@ -443,28 +448,61 @@ async function callGeminiModel(
             ],
           },
         ]
-      : userPrompt;
+      : [{ role: "user" as const, parts: [{ text: userPrompt }] }];
 
-  const response = await withTimeout(
-    ai.models.generateContent({
-      model,
-      contents,
-      config: {
-        systemInstruction: buildSystemPrompt(),
-        responseMimeType: "application/json",
-        responseSchema: GEMINI_VERDICT_SCHEMA,
-        temperature: 0.1,
-        ...(model.includes("flash")
-          ? { thinkingConfig: { thinkingBudget: 0 } }
-          : {}),
-        abortSignal: AbortSignal.timeout(timeoutMs),
-      },
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  // Direct REST fetch avoids @google/genai's hidden 5-attempt backoff sleeps
+  const res = await withTimeout(
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+        contents,
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: GEMINI_VERDICT_SCHEMA,
+          temperature: 0.1,
+          ...(model.includes("flash")
+            ? { thinkingConfig: { thinkingBudget: 0 } }
+            : {}),
+        },
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
     }),
     timeoutMs,
     `Gemini (${model})`,
   );
 
-  const rawText = response.text?.trim();
+  if (!res.ok) {
+    let detail = "";
+    try {
+      const errBody = (await res.json()) as {
+        error?: { message?: string; status?: string };
+      };
+      detail = errBody.error?.message
+        ? `: ${errBody.error.message.slice(0, 180)}`
+        : "";
+    } catch {
+      // Ignore non-JSON error body
+    }
+    const err = new Error(`HTTP ${res.status}${detail}`) as Error & {
+      status?: number;
+    };
+    err.status = res.status;
+    throw err;
+  }
+
+  const payload = (await res.json()) as {
+    candidates?: Array<{
+      content?: { parts?: Array<{ text?: string }> };
+    }>;
+  };
+  const rawText = payload.candidates?.[0]?.content?.parts
+    ?.map((p) => p.text ?? "")
+    .join("")
+    .trim();
   if (!rawText) {
     throw new Error(`Empty response from ${model}`);
   }
@@ -483,7 +521,7 @@ async function callGroqFallback(input: ReasonerInput): Promise<RawLlmOutput> {
     throw new Error("Groq vision model unavailable");
   }
 
-  const timeoutMs = isImage ? VISION_TIMEOUT_MS : TEXT_TIMEOUT_MS;
+  const timeoutMs = isImage ? VISION_BACKUP_TIMEOUT_MS : TEXT_TIMEOUT_MS;
   const modelsToTry = isImage
     ? [configuredVisionModel!]
     : GROQ_TEXT_MODELS;
@@ -724,11 +762,73 @@ async function postValidateLlmOutput(
   return VerdictResponseSchema.parse(candidate);
 }
 
+async function tryGeminiWaves(
+  input: ReasonerInput,
+  startedAt: number,
+): Promise<VerdictResponse | null> {
+  const primaryTimeout =
+    input.type === "image" ? VISION_PRIMARY_TIMEOUT_MS : TEXT_TIMEOUT_MS;
+  const backupTimeout =
+    input.type === "image" ? VISION_BACKUP_TIMEOUT_MS : TEXT_TIMEOUT_MS;
+
+  // Wave 1: fast primary single call
+  try {
+    const raw = await callGeminiModel(
+      GEMINI_PRIMARY_MODEL,
+      input,
+      primaryTimeout,
+    );
+    return await postValidateLlmOutput(raw, input, startedAt);
+  } catch (err) {
+    const status = (err as { status?: number })?.status;
+    console.warn(
+      `[ScamShield] Gemini ${GEMINI_PRIMARY_MODEL} failed (${input.type}): ${formatErrorMessage(err)}`,
+    );
+    if (status === 400 || status === 401 || status === 403) {
+      // Key/payload rejection won't improve across backup Gemini models; allow Groq fallback
+      return null;
+    }
+  }
+
+  // Wave 2: parallel race across healthy Flash backups + clean primary retry
+  try {
+    return await Promise.any(
+      GEMINI_WAVE2_MODELS.map(async (model) => {
+        try {
+          const raw = await callGeminiModel(model, input, backupTimeout);
+          return await postValidateLlmOutput(raw, input, startedAt);
+        } catch (err) {
+          console.warn(
+            `[ScamShield] Gemini backup ${model} failed (${input.type}): ${formatErrorMessage(err)}`,
+          );
+          throw err;
+        }
+      }),
+    );
+  } catch {
+    // All Wave 2 models failed; try Wave 3 sequentially
+  }
+
+  // Wave 3: remaining backup models
+  for (const model of GEMINI_WAVE3_MODELS) {
+    try {
+      const raw = await callGeminiModel(model, input, backupTimeout);
+      return await postValidateLlmOutput(raw, input, startedAt);
+    } catch (err) {
+      console.warn(
+        `[ScamShield] Gemini ${model} failed (${input.type}): ${formatErrorMessage(err)}`,
+      );
+    }
+  }
+
+  return null;
+}
+
 /**
- * Generates a validated VerdictResponse using fast Gemini Flash vision/text models
- * (`gemini-2.5-flash` -> `gemini-3.1-flash-lite` -> `gemini-3.5-flash` ->
- * `gemini-3.6-flash` -> `gemini-3.8-flash`) with Groq text fallback and
- * deterministic ruleEngine fallback.
+ * Generates a validated VerdictResponse using direct REST Gemini calls
+ * (Wave 1: `gemini-2.5-flash`; Wave 2 parallel backup race: `gemini-2.5-flash` retry +
+ * `gemini-3.6-flash` + `gemini-3.1-flash-lite`; Wave 3: `gemini-3.5-flash` /
+ * `gemini-3.8-flash`) with Groq text fallback and deterministic ruleEngine fallback.
  */
 export async function reasonVerdict(
   input: ReasonerInput,
@@ -744,15 +844,8 @@ export async function reasonVerdict(
   );
 
   if (hasGeminiKey) {
-    for (const model of GEMINI_MODELS) {
-      try {
-        const raw = await callGeminiModel(model, input);
-        return await postValidateLlmOutput(raw, input, startedAt);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        console.warn(`[ScamShield] Gemini ${model} failed (${input.type}): ${msg}`);
-      }
-    }
+    const geminiVerdict = await tryGeminiWaves(input, startedAt);
+    if (geminiVerdict) return geminiVerdict;
   }
 
   if (hasGroqKey) {
@@ -760,8 +853,9 @@ export async function reasonVerdict(
       const raw = await callGroqFallback(input);
       return await postValidateLlmOutput(raw, input, startedAt);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      console.warn(`[ScamShield] Groq fallback failed (${input.type}): ${msg}`);
+      console.warn(
+        `[ScamShield] Groq fallback failed (${input.type}): ${formatErrorMessage(err)}`,
+      );
     }
   }
 
